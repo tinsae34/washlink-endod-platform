@@ -17,6 +17,12 @@ node_modules/
 __pycache__/
 **/__pycache__/
 *.pyc
+venv/
+**/venv/
+env/
+**/env/
+.venv/
+**/.venv/
 
 # Env and secrets
 .env

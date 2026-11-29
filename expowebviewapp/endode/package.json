@@ -1,0 +1,31 @@
+{
+  "name": "endode",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web"
+  
+  },
+  "dependencies": {
+    "@expo/config-plugins": "~10.1.1",
+    "@expo/prebuild-config": "~9.0.0",
+    "@react-native-community/netinfo": "^11.4.1",
+    "expo": "~53.0.20",
+    "expo-linear-gradient": "^14.1.5",
+    "expo-location": "^18.1.6",
+    "expo-network": "^7.1.5",
+    "expo-status-bar": "~2.2.3",
+    "react": "19.0.0",
+    "react-native": "0.79.5",
+    "react-native-safe-area-context": "^5.6.1",
+    "react-native-webview": "13.13.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "eas-cli": "^16.17.4"
+  },
+  "private": true
+}
