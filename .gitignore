@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+**/node_modules/
+**/node_modules*/
+*- Copy/
+**/*- Copy/
+
+# Archives / source snapshots (redundant with tracked source folders)
+*.zip
+*.tar.gz
+
+# Expo / build caches
+.expo/
+**/.expo/
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Backups of old nested git histories
+.git.bak/
+**/.git.bak/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+.next/
+.turbo/
+
+# Misc tooling
+.qodo/
+graphify-out/cache/

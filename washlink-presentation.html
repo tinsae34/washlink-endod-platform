@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Washlink / Endode — Pitch Deck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand:  '#10B981',
+              brandB: '#2BA8D1',
+              dark:   '#0f172a',
+            },
+            fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'] },
+            keyframes: {
+              fadeUp:   { '0%':{ opacity:'0', transform:'translateY(32px)' }, '100%':{ opacity:'1', transform:'translateY(0)' } },
+              pulse2:   { '0%,100%':{ transform:'scale(1)' }, '50%':{ transform:'scale(1.06)' } },
+              shimmer:  { '0%':{ backgroundPosition:'-200% 0' }, '100%':{ backgroundPosition:'200% 0' } },
+            },
+            animation: {
+              fadeUp:  'fadeUp .55s ease-out both',
+              pulse2:  'pulse2 2.4s ease-in-out infinite',
+              shimmer: 'shimmer 2.8s linear infinite',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; background:#050810; }
+        html { scroll-behavior: smooth; }
+        #deck { scroll-snap-type: y mandatory; overflow-y: scroll; height: 100vh; }
+
+        /* ─── ANIMATED MESH BACKGROUND ─── */
+        .mesh-bg {
+            position:fixed; inset:0; z-index:0; pointer-events:none;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 20%, rgba(16,185,129,.12), transparent 50%),
+                radial-gradient(ellipse 70% 50% at 80% 80%, rgba(59,130,246,.12), transparent 50%),
+                radial-gradient(ellipse 60% 40% at 50% 50%, rgba(139,92,246,.08), transparent 50%);
+            animation: meshMove 18s ease-in-out infinite alternate;
+        }
+        @keyframes meshMove {
+            0%   { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.15) rotate(3deg); }
+        }
+
+        /* ─── NOISE TEXTURE OVERLAY ─── */
+        .noise {
+            position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ─── FLOATING PARTICLES ─── */
+        .particle {
+            position:fixed; border-radius:50%; pointer-events:none; z-index:1;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) scale(0); opacity:0; }
+            10%  { opacity:1; }
+            90%  { opacity:1; }
+            100% { transform: translateY(-10vh) scale(1); opacity:0; }
+        }
+
+        /* ─── SLIDE TRANSITIONS ─── */
+        .slide { display:flex; }
+        .slide.active { animation: slideIn .6s cubic-bezier(.22,1,.36,1) both; }
+        .slide-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        @keyframes slideIn {
+            from { opacity:0; transform:translateY(40px) scale(.97); filter:blur(8px); }
+            to   { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+        }
+
+        /* ─── STAGGERED CHILD ANIMATIONS ─── */
+        .slide.active .anim-1 { animation: fadeUp .5s .1s cubic-bezier(.22,1,.36,1) both; }
+        .slide.active .anim-2 { animation: fadeUp .5s .2s cubic-bezier(.22,1,.36,1) both; }
+        .slide.active .anim-3 { animation: fadeUp .5s .3s cubic-bezier(.22,1,.36,1) both; }
+        .slide.active .anim-4 { animation: fadeUp .5s .4s cubic-bezier(.22,1,.36,1) both; }
+        .slide.active .anim-5 { animation: fadeUp .5s .5s cubic-bezier(.22,1,.36,1) both; }
+        .slide.active .anim-6 { animation: fadeUp .5s .6s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+        /* ─── GRADIENT TEXT ─── */
+        .grad-text { background:linear-gradient(135deg,#10B981,#3B82F6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .grad-text-gold { background:linear-gradient(135deg,#F59E0B,#EF4444); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .grad-text-violet { background:linear-gradient(135deg,#8B5CF6,#EC4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+        /* ─── ADVANCED GLASSMORPHISM ─── */
+        .glass {
+            background: rgba(255,255,255,.04);
+            backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 8px 32px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05);
+        }
+        .glass-hover { transition: all .3s cubic-bezier(.22,1,.36,1); }
+        .glass-hover:hover {
+            background: rgba(255,255,255,.07);
+            border-color: rgba(255,255,255,.15);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);
+        }
+
+        /* ─── ANIMATED GRADIENT BORDER ─── */
+        .border-glow {
+            position:relative; overflow:hidden;
+        }
+        .border-glow::before {
+            content:''; position:absolute; inset:-2px; border-radius:inherit;
+            background: conic-gradient(from var(--angle,0deg), transparent 0%, #10B981 25%, #3B82F6 50%, transparent 75%);
+            animation: rotateBorder 4s linear infinite;
+            z-index:-1;
+        }
+        @keyframes rotateBorder { to { --angle:360deg; } }
+        @property --angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+
+        /* ─── 3D CARD TILT ─── */
+        .tilt { transition: transform .2s ease-out; transform-style: preserve-3d; }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+        ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,#10B981,#3B82F6); border-radius:6px; }
+
+        /* ─── PROGRESS BAR ─── */
+        #prog { transition:width .4s cubic-bezier(.22,1,.36,1); box-shadow:0 0 12px rgba(16,185,129,.5); }
+
+        /* ─── PULSE ─── */
+        @keyframes pulse2 { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+        .pulse { animation: pulse2 2.4s ease-in-out infinite; }
+
+        /* ─── FLOATING ORB ─── */
+        @keyframes orb { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-18px) rotate(2deg)} }
+        .orb { animation: orb 4s ease-in-out infinite; }
+
+        /* ─── SHIMMER TEXT ─── */
+        .shimmer {
+            background: linear-gradient(90deg, #fff 0%, #10B981 25%, #3B82F6 50%, #fff 75%);
+            background-size: 200% auto;
+            -webkit-background-clip:text; background-clip:text;
+            -webkit-text-fill-color:transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer { to { background-position:200% center; } }
+
+        /* ─── GLOW PULSE ─── */
+        @keyframes glowPulse {
+            0%,100% { box-shadow: 0 0 20px rgba(16,185,129,.3), 0 0 40px rgba(16,185,129,.1); }
+            50%     { box-shadow: 0 0 40px rgba(16,185,129,.5), 0 0 80px rgba(16,185,129,.2); }
+        }
+        .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+        /* ─── SLIDE COUNTER GLOW ─── */
+        #counter { text-shadow: 0 0 12px rgba(16,185,129,.4); }
+
+        /* ─── NAV BUTTONS ─── */
+        .nav-btn { transition: all .25s cubic-bezier(.22,1,.36,1); }
+        .nav-btn:hover { transform: translateY(-2px); }
+
+        /* ─── STAT COUNTER ─── */
+        .stat-glow { text-shadow: 0 0 20px currentColor; }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-white font-sans select-none">
+
+<!-- ── ANIMATED MESH BACKGROUND ── -->
+<div class="mesh-bg"></div>
+<!-- ── NOISE TEXTURE ── -->
+<div class="noise"></div>
+<!-- ── FLOATING PARTICLES ── -->
+<div id="particles"></div>
+
+<!-- ── PROGRESS BAR ── -->
+<div class="fixed top-0 left-0 h-1.5 bg-gradient-to-r from-emerald-500 via-blue-500 to-violet-500 z-50 rounded-r-full glow-pulse" id="prog" style="width:8.33%"></div>
+
+<!-- ── SLIDE COUNTER ── -->
+<div id="counter" class="fixed top-4 right-5 z-50 glass px-4 py-1.5 rounded-full text-xs font-bold text-emerald-400 tracking-widest">01 / 12</div>
+
+<!-- ── THUMBNAIL NAV ── -->
+<div id="thumbNav" class="fixed left-4 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2"></div>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDES CONTAINER
+══════════════════════════════════════════════════ -->
+<div class="relative z-10" id="deck">
+
+  <!-- ────────────────── SLIDE 1 · TITLE ────────────────── -->
+  <div class="slide active w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col border border-white/5"
+       style="background:linear-gradient(135deg,#0a0f1a 0%,#0d1b2a 40%,#1a2744 100%)">
+    <!-- animated orbs -->
+    <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-emerald-500/15 rounded-full blur-[120px] pointer-events-none animate-pulse" style="animation-duration:4s"></div>
+    <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-blue-500/15 rounded-full blur-[120px] pointer-events-none animate-pulse" style="animation-duration:5s;animation-delay:1s"></div>
+    <!-- accent bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-blue-500 to-violet-500"></div>
+
+    <div class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-12 px-12 py-10 z-10">
+      <!-- left -->
+      <div class="flex-1">
+        <span class="anim-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-widest mb-6">
+          🇪🇹 ADDIS ABABA · ETHIOPIA
+        </span>
+        <h1 class="anim-2 text-6xl lg:text-8xl font-black mb-3 leading-none tracking-tight">
+          <span class="shimmer">Wash</span><span class="text-white">link</span>
+        </h1>
+        <p class="anim-3 text-2xl font-bold text-white/80 mb-2">Powered by <span class="text-blue-400">Endode</span> App</p>
+        <p class="anim-3 text-base text-white/50 leading-relaxed max-w-lg mb-8">
+          Revolutionizing the laundry &amp; cleaning industry in Ethiopia — connecting customers with vetted service providers through a seamless super-app experience.
+        </p>
+        <div class="anim-4 flex flex-wrap gap-3">
+          <div class="glass glass-hover px-5 py-3 rounded-2xl text-center">
+            <div class="text-2xl font-black text-emerald-400 stat-glow">10K+</div>
+            <div class="text-xs text-white/50">Users</div>
+          </div>
+          <div class="glass glass-hover px-5 py-3 rounded-2xl text-center">
+            <div class="text-2xl font-black text-blue-400 stat-glow">50+</div>
+            <div class="text-xs text-white/50">Providers</div>
+          </div>
+          <div class="glass glass-hover px-5 py-3 rounded-2xl text-center">
+            <div class="text-2xl font-black text-violet-400 stat-glow">4.8★</div>
+            <div class="text-xs text-white/50">App Rating</div>
+          </div>
+          <div class="glass glass-hover px-5 py-3 rounded-2xl text-center">
+            <div class="text-2xl font-black text-amber-400 stat-glow">95%</div>
+            <div class="text-xs text-white/50">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <!-- right: phone mockup -->
+      <div class="anim-5 flex-shrink-0 orb">
+        <div class="w-56 h-[440px] bg-slate-900 rounded-[2.5rem] p-2.5 shadow-2xl border border-white/10 glow-pulse">
+          <div class="w-full h-full rounded-[2rem] overflow-hidden flex flex-col items-center justify-center relative"
+               style="background:linear-gradient(160deg,#10B981,#3B82F6)">
+            <!-- screen glow overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-3xl flex items-center justify-center mb-4 border border-white/30">
+                <span class="text-4xl font-black text-white">W</span>
+              </div>
+              <p class="text-white font-black text-xl mb-1">Endode</p>
+              <p class="text-white/70 text-xs text-center px-4 mb-6">Super App for All Your Services</p>
+              <div class="w-4/5 space-y-2">
+                <div class="h-10 bg-white/20 rounded-xl animate-pulse"></div>
+                <div class="h-10 bg-white/15 rounded-xl animate-pulse" style="animation-delay:.15s"></div>
+                <div class="h-10 bg-white/10 rounded-xl animate-pulse" style="animation-delay:.3s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 2 · PROBLEM ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-400 to-amber-500"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-red-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-red-400 mb-2">THE PROBLEM</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">A Broken Industry</h2>
+      <p class="anim-3 text-white/50 mb-8 text-base max-w-2xl">Due to socio-economic and infrastructure factors in Ethiopia, accessing quality laundry services is a daily struggle.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div class="anim-3 bg-red-500/10 border border-red-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-3xl mb-3">🔍</div>
+          <h3 class="font-bold text-lg mb-2 text-red-300">Hard to Find</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Customers can't easily locate laundry shops — no directory, no maps, no transparency.</p>
+        </div>
+        <div class="anim-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-3xl mb-3">💸</div>
+          <h3 class="font-bold text-lg mb-2 text-amber-300">Unaffordable Centers</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Almost no affordable laundry centers exist. Busy professionals have nowhere to turn.</p>
+        </div>
+        <div class="anim-5 bg-orange-500/10 border border-orange-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-3xl mb-3">⏱️</div>
+          <h3 class="font-bold text-lg mb-2 text-orange-300">Time Consuming</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Manual booking, no delivery, no tracking — customers lose hours every week on laundry alone.</p>
+        </div>
+      </div>
+
+      <div class="anim-6 glass rounded-2xl p-6 border-l-4 border-emerald-500">
+        <p class="text-white/80 text-base leading-relaxed italic">
+          "With a motto of <strong class="text-emerald-400">'start small, aspire big'</strong> — Washlink GCS is revolutionizing the washing/cleaning industry by automating laundry services so customers can easily find the nearest laundry shop for better quality and convenience."
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 3 · SOLUTION ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 to-blue-500"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:6s"></div>
+
+    <div class="flex-1 flex flex-col lg:flex-row px-14 py-10 gap-10 z-10 overflow-auto">
+      <!-- left -->
+      <div class="flex-1">
+        <span class="anim-1 text-xs font-bold tracking-widest text-emerald-400 mb-2 block">THE SOLUTION</span>
+        <h2 class="anim-2 text-5xl font-black mb-4">Endode <span class="grad-text">Super App</span></h2>
+        <p class="anim-3 text-white/60 text-sm leading-relaxed mb-6">
+          Endode is inspired by the traditional Ethiopian cleaning plant <em>pokeweed (Phytolacca dodecandrian)</em> — discovered by Ethiopian scientist Dr. Aklilu Lemma to kill Bilharzia. Like the plant, Endode kills the problems in the industry.
+        </p>
+
+        <div class="space-y-4">
+          <div class="anim-3 flex items-start gap-4 glass glass-hover rounded-2xl p-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-emerald-400 font-black">✓</div>
+            <div>
+              <p class="font-semibold text-white">Easy</p>
+              <p class="text-white/50 text-sm">Our app simplifies booking, making it accessible to everyone — any phone, any time.</p>
+            </div>
+          </div>
+          <div class="anim-4 flex items-start gap-4 glass glass-hover rounded-2xl p-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400 font-black">✓</div>
+            <div>
+              <p class="font-semibold text-white">Convenient</p>
+              <p class="text-white/50 text-sm">Free pickup &amp; delivery, optimized operations — laundry without the hassle.</p>
+            </div>
+          </div>
+          <div class="anim-5 flex items-start gap-4 glass glass-hover rounded-2xl p-4">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/20 flex items-center justify-center flex-shrink-0 text-violet-400 font-black">✓</div>
+            <div>
+              <p class="font-semibold text-white">Reliable</p>
+              <p class="text-white/50 text-sm">Vetted cleaners, consistent quality, satisfaction guaranteed on every order.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- right: channels -->
+      <div class="anim-4 flex-shrink-0 w-full lg:w-72">
+        <p class="text-xs font-bold tracking-widest text-white/40 mb-4">HOW WE REACH USERS</p>
+        <div class="space-y-3">
+          <div class="glass glass-hover rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center text-xl">📱</div>
+            <div><p class="font-semibold text-sm">Endode Mobile App</p><p class="text-xs text-white/40">iOS &amp; Android (Expo)</p></div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center text-xl">🌐</div>
+            <div><p class="font-semibold text-sm">Washlink Website</p><p class="text-xs text-white/40">washlinnk.com</p></div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-cyan-500/20 rounded-xl flex items-center justify-center text-xl">💬</div>
+            <div><p class="font-semibold text-sm">Telegram Bot</p><p class="text-xs text-white/40">@Washlinkbot</p></div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center text-xl">📞</div>
+            <div><p class="font-semibold text-sm">Short Call Number</p><p class="text-xs text-white/40">Dial: 9008</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 4 · SERVICES ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-blue-400 to-violet-500"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-blue-400 mb-2">OUR SERVICES</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">What We <span class="grad-text">Offer</span></h2>
+      <p class="anim-3 text-white/50 mb-8 text-sm max-w-2xl">Comprehensive laundry solutions for every need — from everyday clothes to delicate fabrics.</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="anim-3 glass glass-hover rounded-2xl p-5 group">
+          <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">👕</div>
+          <p class="font-bold text-sm mb-1">By Hand Washing</p>
+          <p class="text-white/40 text-xs">Gentle care for delicate items</p>
+        </div>
+        <div class="anim-4 glass glass-hover rounded-2xl p-5 group">
+          <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">🌀</div>
+          <p class="font-bold text-sm mb-1">Machine Washing</p>
+          <p class="text-white/40 text-xs">Fast, efficient everyday laundry</p>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-5 group">
+          <div class="w-12 h-12 bg-violet-500/20 rounded-xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">⭐</div>
+          <p class="font-bold text-sm mb-1">Premium Service</p>
+          <p class="text-white/40 text-xs">Special treatment &amp; packaging</p>
+        </div>
+        <div class="anim-6 glass glass-hover rounded-2xl p-5 group">
+          <div class="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">⚡</div>
+          <p class="font-bold text-sm mb-1">Express (24h)</p>
+          <p class="text-white/40 text-xs">Same or next-day delivery</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="anim-4 glass glass-hover rounded-2xl p-5 border-l-4 border-emerald-500">
+          <p class="text-emerald-400 font-bold text-sm mb-1">Regular Laundry</p>
+          <p class="text-white/60 text-xs leading-relaxed">Wash, dry, fold — everyday clothes using quality detergents &amp; fabric softeners.</p>
+          <p class="text-white/30 text-xs mt-2">⏱ Turnaround: 48 hours</p>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-5 border-l-4 border-blue-500">
+          <p class="text-blue-400 font-bold text-sm mb-1">Premium Laundry</p>
+          <p class="text-white/60 text-xs leading-relaxed">Stain removal, delicate fabric care, and premium packaging for special garments.</p>
+          <p class="text-white/30 text-xs mt-2">⏱ Turnaround: 72 hours</p>
+        </div>
+        <div class="anim-6 glass glass-hover rounded-2xl p-5 border-l-4 border-amber-500">
+          <p class="text-amber-400 font-bold text-sm mb-1">Subscription Plans</p>
+          <p class="text-white/60 text-xs leading-relaxed">Weekly or monthly plans — scheduled pickup &amp; delivery so you never worry again.</p>
+          <p class="text-white/30 text-xs mt-2">⏱ As per schedule</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 5 · APP FEATURES ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 to-cyan-500"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-cyan-400 mb-2">ENDODE APP</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">Everything in <span class="grad-text">One App</span></h2>
+      <p class="anim-3 text-white/50 mb-7 text-sm max-w-2xl">Browse services, book instantly, track orders, pay securely — all from your phone.</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="anim-3 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📱</div>
+          <p class="font-bold text-sm text-emerald-300 mb-1">One Super App</p>
+          <p class="text-white/40 text-xs">Laundry, cleaning, car wash — book any service</p>
+        </div>
+        <div class="anim-3 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📍</div>
+          <p class="font-bold text-sm text-blue-300 mb-1">Find Nearby</p>
+          <p class="text-white/40 text-xs">Providers sorted by distance &amp; ratings</p>
+        </div>
+        <div class="anim-4 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">⏱️</div>
+          <p class="font-bold text-sm text-amber-300 mb-1">Real-Time Tracking</p>
+          <p class="text-white/40 text-xs">From pickup to delivery in real-time</p>
+        </div>
+        <div class="anim-4 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💳</div>
+          <p class="font-bold text-sm text-violet-300 mb-1">Easy Payments</p>
+          <p class="text-white/40 text-xs">Chapa, TeleBirr, or Cash on Delivery</p>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🔔</div>
+          <p class="font-bold text-sm text-pink-300 mb-1">Notifications</p>
+          <p class="text-white/40 text-xs">Notified every step of the way</p>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">⭐</div>
+          <p class="font-bold text-sm text-orange-300 mb-1">Rate &amp; Review</p>
+          <p class="text-white/40 text-xs">Help others find the best providers</p>
+        </div>
+        <div class="anim-6 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🛡️</div>
+          <p class="font-bold text-sm text-teal-300 mb-1">Quality Guaranteed</p>
+          <p class="text-white/40 text-xs">Satisfaction guarantee on every order</p>
+        </div>
+        <div class="anim-6 glass glass-hover rounded-2xl p-4 group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🌐</div>
+          <p class="font-bold text-sm text-indigo-300 mb-1">Amharic + English</p>
+          <p class="text-white/40 text-xs">Full multi-language support</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 6 · HOW IT WORKS ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-violet-400 to-pink-500"></div>
+    <div class="absolute top-0 left-0 w-96 h-96 bg-violet-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:6s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-violet-400 mb-2">PROCESS</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">How It <span class="grad-text-violet">Works</span></h2>
+      <p class="anim-3 text-white/50 mb-8 text-sm">5 simple steps from phone to fresh clothes.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-8 relative">
+        <div class="anim-3 flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-emerald-500/20 border-2 border-emerald-500/40 rounded-2xl flex items-center justify-center text-2xl mb-3 glow-pulse">📲</div>
+          <p class="font-bold text-sm text-emerald-400">1. Download</p>
+          <p class="text-xs text-white/40 mt-1">Get Endode from Play Store</p>
+        </div>
+        <div class="anim-4 flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-blue-500/20 border-2 border-blue-500/40 rounded-2xl flex items-center justify-center text-2xl mb-3">🔑</div>
+          <p class="font-bold text-sm text-blue-400">2. Sign In</p>
+          <p class="text-xs text-white/40 mt-1">OTP via phone number</p>
+        </div>
+        <div class="anim-4 flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-violet-500/20 border-2 border-violet-500/40 rounded-2xl flex items-center justify-center text-2xl mb-3">🛒</div>
+          <p class="font-bold text-sm text-violet-400">3. Book</p>
+          <p class="text-xs text-white/40 mt-1">Select service &amp; items</p>
+        </div>
+        <div class="anim-5 flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-amber-500/20 border-2 border-amber-500/40 rounded-2xl flex items-center justify-center text-2xl mb-3">🚚</div>
+          <p class="font-bold text-sm text-amber-400">4. Pickup</p>
+          <p class="text-xs text-white/40 mt-1">Free pickup from your door</p>
+        </div>
+        <div class="anim-5 flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-pink-500/20 border-2 border-pink-500/40 rounded-2xl flex items-center justify-center text-2xl mb-3">✨</div>
+          <p class="font-bold text-sm text-pink-400">5. Delivered</p>
+          <p class="text-xs text-white/40 mt-1">Fresh clothes at your door</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="anim-4 glass glass-hover rounded-2xl p-5">
+          <p class="text-xs font-bold tracking-widest text-emerald-400 mb-3">FOR CUSTOMERS</p>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li class="flex items-center gap-2"><span class="text-emerald-400">→</span> Browse services &amp; nearby providers</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400">→</span> Add items, select pickup address on map</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400">→</span> Pay via Chapa, TeleBirr, or COD</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400">→</span> Track order status in real-time</li>
+          </ul>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-5">
+          <p class="text-xs font-bold tracking-widest text-blue-400 mb-3">FOR PROVIDERS</p>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li class="flex items-center gap-2"><span class="text-blue-400">→</span> Receive orders automatically</li>
+            <li class="flex items-center gap-2"><span class="text-blue-400">→</span> Manage capacity &amp; schedule</li>
+            <li class="flex items-center gap-2"><span class="text-blue-400">→</span> Scale business with no extra marketing</li>
+            <li class="flex items-center gap-2"><span class="text-blue-400">→</span> Income increased by 40–60%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 7 · TECH STACK ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 to-emerald-500"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-amber-400 mb-2">TECHNOLOGY</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">Built to <span class="grad-text">Scale</span></h2>
+      <p class="anim-3 text-white/50 mb-7 text-sm max-w-2xl">Modern, production-ready stack across mobile, web, and backend.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Mobile -->
+        <div class="anim-3 glass glass-hover rounded-2xl p-6 border-t-2 border-emerald-500">
+          <div class="text-2xl mb-3">📱</div>
+          <p class="font-black text-base text-emerald-400 mb-4">Endode Mobile App</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">Expo SDK 54</span>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">React Native</span>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">TypeScript</span>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">Expo Router</span>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">i18next</span>
+            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">EAS Build</span>
+          </div>
+          <p class="text-white/30 text-xs mt-4">Package: com.kaleb.endodewashlink123newapp</p>
+        </div>
+        <!-- Website -->
+        <div class="anim-4 glass glass-hover rounded-2xl p-6 border-t-2 border-blue-500">
+          <div class="text-2xl mb-3">🌐</div>
+          <p class="font-black text-base text-blue-400 mb-4">Washlink Website</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full font-medium">React + Vite</span>
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full font-medium">TypeScript</span>
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full font-medium">TailwindCSS</span>
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full font-medium">Expo Router</span>
+            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full font-medium">Lucide Icons</span>
+          </div>
+          <p class="text-white/30 text-xs mt-4">washlinnk.com · Booking &amp; Info Portal</p>
+        </div>
+        <!-- Backend -->
+        <div class="anim-5 glass glass-hover rounded-2xl p-6 border-t-2 border-violet-500">
+          <div class="text-2xl mb-3">⚡</div>
+          <p class="font-black text-base text-violet-400 mb-4">Backend API</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full font-medium">FastAPI</span>
+            <span class="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full font-medium">MongoDB</span>
+            <span class="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full font-medium">JWT Auth</span>
+            <span class="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full font-medium">Chapa Pay</span>
+            <span class="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full font-medium">TeleBirr</span>
+            <span class="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full font-medium">AfroMessage OTP</span>
+          </div>
+          <p class="text-white/30 text-xs mt-4">api.washlinnk.com · REST API v1</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 8 · TRACTION ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-pink-400 to-violet-500"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-pink-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-pink-400 mb-2">TRACTION</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">Real <span class="grad-text-violet">Impact</span></h2>
+      <p class="anim-3 text-white/50 mb-8 text-sm">Numbers that speak for themselves — from real users across Addis Ababa.</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-7">
+        <div class="anim-3 glass glass-hover rounded-2xl p-6 text-center">
+          <div class="text-4xl font-black text-emerald-400 mb-1 stat-glow">3,000+</div>
+          <div class="text-xs text-white/50">Happy Customers</div>
+        </div>
+        <div class="anim-4 glass glass-hover rounded-2xl p-6 text-center">
+          <div class="text-4xl font-black text-blue-400 mb-1 stat-glow">1,000+</div>
+          <div class="text-xs text-white/50">Service Providers</div>
+        </div>
+        <div class="anim-4 glass glass-hover rounded-2xl p-6 text-center">
+          <div class="text-4xl font-black text-amber-400 mb-1 stat-glow">95%</div>
+          <div class="text-xs text-white/50">Satisfaction Rate</div>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-6 text-center">
+          <div class="text-4xl font-black text-violet-400 mb-1 stat-glow">10+</div>
+          <div class="text-xs text-white/50">Areas Covered</div>
+        </div>
+      </div>
+
+      <p class="text-xs font-bold tracking-widest text-white/30 mb-4">WHAT OUR COMMUNITY SAYS</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="anim-4 glass glass-hover rounded-2xl p-5">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">★★★★★</div>
+          <p class="text-white/70 text-xs italic leading-relaxed mb-3">"Washlink transformed my business. I increased income by 40% and now serve customers from all over the city."</p>
+          <p class="font-semibold text-sm text-emerald-400">Abebe Kebede</p>
+          <p class="text-xs text-white/30">Service Provider · Bole</p>
+        </div>
+        <div class="anim-5 glass glass-hover rounded-2xl p-5">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">★★★★★</div>
+          <p class="text-white/70 text-xs italic leading-relaxed mb-3">"As a busy professional I was struggling to find reliable laundry. Washlink solved this completely."</p>
+          <p class="font-semibold text-sm text-blue-400">Hirut Tesfaye</p>
+          <p class="text-xs text-white/30">Customer · Kazanchis</p>
+        </div>
+        <div class="anim-6 glass glass-hover rounded-2xl p-5">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">★★★★★</div>
+          <p class="text-white/70 text-xs italic leading-relaxed mb-3">"I started with one machine. Now I have three and employ two people. Washlink helped me scale beyond expectations."</p>
+          <p class="font-semibold text-sm text-violet-400">Yohannes Alemu</p>
+          <p class="text-xs text-white/30">Business Owner · Piazza</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 9 · BUSINESS MODEL ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 to-orange-500"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-amber-400 mb-2">BUSINESS MODEL</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">How We <span class="grad-text-gold">Earn</span></h2>
+      <p class="anim-3 text-white/50 mb-8 text-sm max-w-2xl">Multiple revenue streams built around the platform ecosystem.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="anim-3 bg-amber-500/10 border border-amber-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-2xl mb-3">💰</div>
+          <h3 class="font-black text-lg text-amber-300 mb-2">Commission per Order</h3>
+          <p class="text-white/60 text-sm leading-relaxed">A percentage of each completed order goes to Washlink. Providers earn more, we earn together.</p>
+        </div>
+        <div class="anim-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-2xl mb-3">🔄</div>
+          <h3 class="font-black text-lg text-emerald-300 mb-2">Subscription Plans</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Weekly &amp; monthly customer subscriptions for recurring revenue with predictable cash flow.</p>
+        </div>
+        <div class="anim-4 bg-blue-500/10 border border-blue-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-2xl mb-3">🏷️</div>
+          <h3 class="font-black text-lg text-blue-300 mb-2">Premium Provider Listings</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Providers pay to appear at the top of search results and get premium placement in the app.</p>
+        </div>
+        <div class="anim-5 bg-violet-500/10 border border-violet-500/20 rounded-2xl p-6 glass-hover">
+          <div class="text-2xl mb-3">🚚</div>
+          <h3 class="font-black text-lg text-violet-300 mb-2">Delivery Fees</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Logistics fee for managed pickup &amp; delivery services adds an additional margin per order.</p>
+        </div>
+      </div>
+
+      <div class="anim-6 glass glass-hover rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 text-xl flex-shrink-0">📈</div>
+        <p class="text-white/70 text-sm leading-relaxed">Washlink targets <strong class="text-white">10,000+ monthly active users</strong> within 12 months through organic growth, referrals, and social media — primarily Instagram, TikTok, Twitter/X, and Telegram (@Washlinkbot).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 10 · FOUNDER ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-blue-500 to-violet-500"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:5s"></div>
+
+    <div class="flex-1 flex flex-col lg:flex-row px-14 py-10 gap-10 z-10 overflow-auto">
+      <!-- image placeholder -->
+      <div class="anim-3 flex-shrink-0 flex items-center justify-center">
+        <div class="w-56 h-64 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center glow-pulse">
+          <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-full mx-auto mb-3 flex items-center justify-center">
+              <span class="text-3xl font-black text-white">Y</span>
+            </div>
+            <p class="text-white/60 text-sm">Yonatan Wube</p>
+          </div>
+        </div>
+      </div>
+      <!-- content -->
+      <div class="flex-1">
+        <span class="anim-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-widest mb-5 block w-fit">
+          🏆 LEADERSHIP
+        </span>
+        <h2 class="anim-2 text-5xl font-black mb-1">Meet Our <span class="grad-text">Founder</span></h2>
+        <h3 class="text-2xl font-black text-white mb-1">Yonatan Wube</h3>
+        <p class="text-emerald-400 font-semibold mb-5">Founder &amp; Chief Executive Officer</p>
+
+        <div class="anim-3 space-y-4 text-white/60 text-sm leading-relaxed mb-6">
+          <p>Yonatan Wube founded WashLink with a vision to transform how Ethiopians access essential home services. Under his leadership, WashLink grew from a simple laundry service idea into a comprehensive super app connecting thousands of providers with customers nationwide.</p>
+          <p>With a background in technology and a passion for solving everyday problems, Yonatan has pioneered innovative solutions that make life easier for busy professionals and families across Addis Ababa and beyond.</p>
+        </div>
+
+        <div class="anim-4 grid grid-cols-3 gap-4 mb-6">
+          <div class="glass glass-hover rounded-2xl p-4 text-center">
+            <div class="text-2xl font-black text-white mb-1 stat-glow">50+</div>
+            <div class="text-xs text-white/40">Service Providers</div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-4 text-center">
+            <div class="text-2xl font-black text-white mb-1 stat-glow">10K+</div>
+            <div class="text-xs text-white/40">Happy Customers</div>
+          </div>
+          <div class="glass glass-hover rounded-2xl p-4 text-center">
+            <div class="text-2xl font-black text-white mb-1 stat-glow">4.8★</div>
+            <div class="text-xs text-white/40">App Rating</div>
+          </div>
+        </div>
+
+        <div class="anim-5 flex gap-3">
+          <span class="px-4 py-2 glass glass-hover rounded-xl text-xs font-semibold text-sky-400">Twitter: @Endode_</span>
+          <span class="px-4 py-2 glass glass-hover rounded-xl text-xs font-semibold text-blue-400">LinkedIn: Endode</span>
+          <span class="px-4 py-2 glass glass-hover rounded-xl text-xs font-semibold text-emerald-400">info@washlinnk.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 11 · CONTACT ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col glass border border-white/5">
+    <div class="h-1.5 w-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse" style="animation-duration:6s"></div>
+
+    <div class="flex-1 flex flex-col px-14 py-10 z-10 overflow-auto">
+      <span class="anim-1 text-xs font-bold tracking-widest text-cyan-400 mb-2">GET IN TOUCH</span>
+      <h2 class="anim-2 text-5xl font-black mb-2">Contact <span class="grad-text">Our Team</span></h2>
+      <p class="anim-3 text-white/50 mb-8 text-sm max-w-xl">Have questions or want to partner with us? We'd love to hear from you.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- contact info -->
+        <div class="space-y-4">
+          <div class="anim-3 glass glass-hover rounded-2xl p-4 flex items-center gap-4">
+            <div class="w-11 h-11 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 text-lg">📞</div>
+            <div>
+              <p class="text-xs text-white/40">Phone / Short Call</p>
+              <p class="font-bold text-white">9008</p>
+              <p class="text-xs text-white/30">Available anytime</p>
+            </div>
+          </div>
+          <div class="anim-4 glass glass-hover rounded-2xl p-4 flex items-center gap-4">
+            <div class="w-11 h-11 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 text-lg">✉️</div>
+            <div>
+              <p class="text-xs text-white/40">Email</p>
+              <p class="font-bold text-white">info@washlinnk.com</p>
+              <p class="text-xs text-white/30">We reply within 24h</p>
+            </div>
+          </div>
+          <div class="anim-5 glass glass-hover rounded-2xl p-4 flex items-center gap-4">
+            <div class="w-11 h-11 bg-violet-500/20 rounded-xl flex items-center justify-center text-violet-400 text-lg">📍</div>
+            <div>
+              <p class="text-xs text-white/40">Location</p>
+              <p class="font-bold text-white">Addis Ababa, Ethiopia</p>
+              <p class="text-xs text-white/30">Washlink GCS PLC</p>
+            </div>
+          </div>
+        </div>
+        <!-- social -->
+        <div class="anim-4">
+          <p class="text-xs font-bold tracking-widest text-white/30 mb-4">FOLLOW US</p>
+          <div class="grid grid-cols-2 gap-3">
+            <a class="glass glass-hover rounded-2xl p-4 text-center cursor-pointer">
+              <p class="font-semibold text-sm text-sky-400">Twitter / X</p>
+              <p class="text-xs text-white/40">@Endode_</p>
+            </a>
+            <a class="glass glass-hover rounded-2xl p-4 text-center cursor-pointer">
+              <p class="font-semibold text-sm text-pink-400">Instagram</p>
+              <p class="text-xs text-white/40">@endodeapps</p>
+            </a>
+            <a class="glass glass-hover rounded-2xl p-4 text-center cursor-pointer">
+              <p class="font-semibold text-sm text-blue-400">LinkedIn</p>
+              <p class="text-xs text-white/40">Endode</p>
+            </a>
+            <a class="glass glass-hover rounded-2xl p-4 text-center cursor-pointer">
+              <p class="font-semibold text-sm text-cyan-400">Telegram</p>
+              <p class="text-xs text-white/40">@Washlinkbot</p>
+            </a>
+            <a class="glass glass-hover rounded-2xl p-4 text-center cursor-pointer">
+              <p class="font-semibold text-sm text-blue-300">Facebook</p>
+              <p class="text-xs text-white/40">Washlink</p>
+            </a>
+            <a class="glass glass-hover rounded-2xl p-4 text-center cursor-pointer">
+              <p class="font-semibold text-sm text-white/60">TikTok</p>
+              <p class="text-xs text-white/40">@endode2</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-6 glass glass-hover rounded-2xl p-4 flex items-center gap-4">
+        <div class="text-2xl">🌐</div>
+        <p class="text-white/60 text-sm">Website: <span class="text-emerald-400 font-semibold">washlinnk.com</span> &nbsp;·&nbsp; App: <span class="text-blue-400 font-semibold">Play Store → Endode</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────── SLIDE 12 · THANK YOU ────────────────── -->
+  <div class="slide w-full max-w-6xl h-[88vh] rounded-[2rem] overflow-hidden relative flex flex-col items-center justify-center border border-white/5"
+       style="background:linear-gradient(135deg,#0a0f1a 0%,#0d1b2a 40%,#1a2744 100%)">
+    <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-emerald-500/15 rounded-full blur-[120px] pointer-events-none animate-pulse" style="animation-duration:4s"></div>
+    <div class="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-blue-500/15 rounded-full blur-[120px] pointer-events-none animate-pulse" style="animation-duration:5s;animation-delay:1s"></div>
+    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-blue-500 to-violet-500 absolute top-0"></div>
+
+    <div class="z-10 text-center px-12">
+      <div class="anim-1 w-28 h-28 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-3xl flex items-center justify-center mx-auto mb-8 pulse shadow-2xl shadow-emerald-500/30 glow-pulse">
+        <span class="text-5xl font-black text-white">W</span>
+      </div>
+      <h1 class="anim-2 text-7xl font-black mb-4">
+        <span class="shimmer">Thank</span> <span class="text-white">You</span>
+      </h1>
+      <p class="anim-3 text-xl text-white/60 mb-10 max-w-xl mx-auto leading-relaxed">
+        WashLink represents the future of laundry &amp; cleaning services in Ethiopia — technology-driven, community-first, and built to scale.
+      </p>
+      <div class="anim-4 flex flex-wrap justify-center gap-3 mb-10">
+        <span class="glass glass-hover px-5 py-2.5 rounded-2xl text-sm font-semibold text-emerald-400">📱 Endode App (Play Store)</span>
+        <span class="glass glass-hover px-5 py-2.5 rounded-2xl text-sm font-semibold text-blue-400">🌐 washlinnk.com</span>
+        <span class="glass glass-hover px-5 py-2.5 rounded-2xl text-sm font-semibold text-cyan-400">💬 @Washlinkbot</span>
+        <span class="glass glass-hover px-5 py-2.5 rounded-2xl text-sm font-semibold text-white/60">📞 9008</span>
+      </div>
+      <p class="anim-5 text-white/30 text-sm">Start small. Aspire big. — Washlink GCS PLC</p>
+    </div>
+  </div>
+
+</div>
+<!-- ── END DECK ── -->
+
+<!-- ── NAVIGATION CONTROLS ── -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3">
+  <button id="prevBtn" onclick="prevSlide()"
+    class="nav-btn glass px-6 py-3 rounded-2xl text-sm font-bold text-white/70 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2">
+    ← Prev
+  </button>
+
+  <div class="flex items-center gap-1.5" id="dots"></div>
+
+  <button id="nextBtn" onclick="nextSlide()"
+    class="nav-btn bg-gradient-to-r from-emerald-500 to-blue-500 px-6 py-3 rounded-2xl text-sm font-bold text-white hover:opacity-90 hover:scale-105 shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+    Next →
+  </button>
+</div>
+
+<!-- ── KEYBOARD HINT ── -->
+<div class="fixed bottom-6 right-6 z-50 glass px-3 py-2 rounded-xl text-xs text-white/30">
+  ← → keys
+</div>
+
+<script>
+  /* ── FLOATING PARTICLES ── */
+  (function() {
+    const container = document.getElementById('particles');
+    const colors = ['rgba(16,185,129,0.4)', 'rgba(59,130,246,0.4)', 'rgba(139,92,246,0.3)'];
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 2;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(p);
+    }
+  })();
+
+  const TOTAL = 12;
+  let cur = 0;
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const prog = document.getElementById('prog');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsEl = document.getElementById('dots');
+  const thumbNav = document.getElementById('thumbNav');
+  const deck = document.getElementById('deck');
+
+  /* wrap each slide in a scroll-snap section */
+  const sections = [];
+  slides.forEach(s => {
+    const wrapper = document.createElement('section');
+    wrapper.className = 'slide-section';
+    s.parentNode.insertBefore(wrapper, s);
+    wrapper.appendChild(s);
+    sections.push(wrapper);
+  });
+
+  const TITLES = [
+    'Title','Problem','Solution','Services','App Features',
+    'How It Works','Tech Stack','Traction','Business Model',
+    'Founder','Contact','Thank You'
+  ];
+
+  /* build dots */
+  TITLES.forEach((t, i) => {
+    const d = document.createElement('button');
+    d.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/20 hover:bg-white/50';
+    d.title = t;
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  /* build thumbnail sidebar */
+  TITLES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'w-2 h-6 rounded-full transition-all duration-300 glass hover:w-3 hover:bg-white/30';
+    b.title = t;
+    b.onclick = () => goTo(i);
+    thumbNav.appendChild(b);
+  });
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+    prog.style.width = ((cur + 1) / TOTAL * 100) + '%';
+    prevBtn.disabled = cur === 0;
+    nextBtn.textContent = cur === TOTAL - 1 ? 'Finish ✓' : 'Next →';
+
+    /* dots */
+    dotsEl.querySelectorAll('button').forEach((d, i) => {
+      d.className = i === cur
+        ? 'w-6 h-2 rounded-full transition-all duration-300 bg-gradient-to-r from-emerald-500 to-blue-500'
+        : 'w-2 h-2 rounded-full transition-all duration-300 bg-white/20 hover:bg-white/50';
+    });
+
+    /* thumbs */
+    thumbNav.querySelectorAll('button').forEach((b, i) => {
+      b.className = i === cur
+        ? 'w-3 h-8 rounded-full transition-all duration-300 bg-gradient-to-b from-emerald-500 to-blue-500 shadow-lg'
+        : 'w-2 h-6 rounded-full transition-all duration-300 glass hover:w-3 hover:bg-white/30';
+    });
+  }
+
+  function goTo(n) {
+    if (n < 0 || n >= TOTAL) return;
+    cur = n;
+    sections[n].scrollIntoView({ behavior: 'smooth' });
+    updateUI();
+  }
+
+  function nextSlide() {
+    if (cur < TOTAL - 1) goTo(cur + 1);
+    else alert('Presentation complete! Thank you for viewing Washlink.');
+  }
+
+  function prevSlide() { if (cur > 0) goTo(cur - 1); }
+
+  /* sync active slide on scroll */
+  let scrollTimer;
+  deck.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const scrollTop = deck.scrollTop;
+      const vh = window.innerHeight;
+      const newCur = Math.round(scrollTop / vh);
+      if (newCur !== cur && newCur >= 0 && newCur < TOTAL) {
+        cur = newCur;
+        updateUI();
+      }
+    }, 80);
+  });
+
+  /* touch/swipe support */
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    if (e.key >= '1' && e.key <= '9') goTo(parseInt(e.key) - 1);
+  });
+
+  updateUI();
+</script>
+</body>
+
+</html>

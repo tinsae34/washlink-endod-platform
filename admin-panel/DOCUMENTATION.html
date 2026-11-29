@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WashLink Admin Panel - User Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * { font-family: 'Inter', sans-serif; }
+        
+        html { scroll-behavior: smooth; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: #10B981;
+        }
+        
+        .nav-link.active {
+            color: #10B981;
+            border-bottom: 2px solid #10B981;
+        }
+        
+        .section-card {
+            border-left: 4px solid #10B981;
+        }
+        
+        .step-number {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .toc-link {
+            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+            padding-left: 12px;
+        }
+        
+        .toc-link:hover {
+            border-left-color: #10B981;
+            background: #f0fdf4;
+        }
+        
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white sticky top-0 z-50 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+                        <i class="fas fa-tint text-emerald-500 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">WashLink Admin Panel</h1>
+                        <p class="text-emerald-100 text-sm">User Documentation Guide</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#admin" class="nav-link text-white/90 hover:text-white py-2">Admin</a>
+                    <a href="#sales" class="nav-link text-white/90 hover:text-white py-2">Sales</a>
+                    <a href="#premium" class="nav-link text-white/90 hover:text-white py-2">Premium Providers</a>
+                    <a href="#faq" class="nav-link text-white/90 hover:text-white py-2">FAQ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-4">Welcome to WashLink Admin Panel</h2>
+            <p class="text-xl text-emerald-100 max-w-2xl mx-auto mb-8">
+                Complete guide to managing your laundry and cleaning services platform
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="bg-white/20 backdrop-blur rounded-xl px-6 py-3">
+                    <span class="text-2xl font-bold">3</span>
+                    <p class="text-sm text-emerald-100">User Roles</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur rounded-xl px-6 py-3">
+                    <span class="text-2xl font-bold">14+</span>
+                    <p class="text-sm text-emerald-100">Features</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur rounded-xl px-6 py-3">
+                    <span class="text-2xl font-bold">24/7</span>
+                    <p class="text-sm text-emerald-100">Management</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid lg:grid-cols-4 gap-8">
+            <!-- Sidebar TOC -->
+            <aside class="lg:col-span-1 no-print">
+                <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-24">
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-list-ul mr-2 text-emerald-500"></i>
+                        Table of Contents
+                    </h3>
+                    <nav class="space-y-2">
+                        <a href="#getting-started" class="toc-link block py-2 text-gray-600 hover:text-emerald-600">Getting Started</a>
+                        <a href="#admin" class="toc-link block py-2 text-gray-600 hover:text-emerald-600">Admin Guide</a>
+                        <a href="#admin-dashboard" class="toc-link block py-2 text-gray-500 text-sm ml-4">• Dashboard</a>
+                        <a href="#admin-users" class="toc-link block py-2 text-gray-500 text-sm ml-4">• User Management</a>
+                        <a href="#admin-orders" class="toc-link block py-2 text-gray-500 text-sm ml-4">• Order Management</a>
+                        <a href="#admin-providers" class="toc-link block py-2 text-gray-500 text-sm ml-4">• Provider Management</a>
+                        <a href="#admin-categories" class="toc-link block py-2 text-gray-500 text-sm ml-4">• Service Categories</a>
+                        <a href="#sales" class="toc-link block py-2 text-gray-600 hover:text-emerald-600">Sales Agent Guide</a>
+                        <a href="#premium" class="toc-link block py-2 text-gray-600 hover:text-emerald-600">Premium Providers</a>
+                        <a href="#faq" class="toc-link block py-2 text-gray-600 hover:text-emerald-600">FAQ</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="lg:col-span-3 space-y-12">
+                
+                <!-- Getting Started -->
+                <section id="getting-started" class="bg-white rounded-2xl shadow-sm p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="feature-icon bg-emerald-100 text-emerald-600 mr-4">
+                            <i class="fas fa-rocket text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">Getting Started</h2>
+                            <p class="text-gray-500">Quick introduction to the admin panel</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-emerald-50 to-blue-50 rounded-xl p-6 mb-6">
+                        <h3 class="font-semibold text-gray-900 mb-3">Login Instructions</h3>
+                        <ol class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0">1</span>
+                                <span class="text-gray-700">Navigate to the admin panel URL</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0">2</span>
+                                <span class="text-gray-700">Enter your phone number in format: <code class="bg-gray-200 px-2 py-1 rounded text-sm">+2519XXXXXXXX</code></span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0">3</span>
+                                <span class="text-gray-700">Enter your password and click <strong>Sign In</strong></span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <h3 class="font-semibold text-gray-900 mb-4">User Roles Overview</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="card-hover bg-purple-50 border border-purple-200 rounded-xl p-5">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-shield-alt text-purple-600 mr-2"></i>
+                                <span class="role-badge bg-purple-200 text-purple-800">Admin</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Full access to all features including user management, analytics, and system settings.</p>
+                        </div>
+                        <div class="card-hover bg-blue-50 border border-blue-200 rounded-xl p-5">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-user-tie text-blue-600 mr-2"></i>
+                                <span class="role-badge bg-blue-200 text-blue-800">Sales</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Register providers, premium providers, and drivers. Track personal registrations.</p>
+                        </div>
+                        <div class="card-hover bg-amber-50 border border-amber-200 rounded-xl p-5">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-crown text-amber-600 mr-2"></i>
+                                <span class="role-badge bg-amber-200 text-amber-800">Premium Provider</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Business partners offering cleaning services like car wash, home cleaning, etc.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Admin Guide -->
+                <section id="admin" class="space-y-8">
+                    <div class="bg-purple-600 text-white rounded-2xl p-8">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-shield-alt text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold">Admin Guide</h2>
+                                <p class="text-purple-200">Complete control over the WashLink platform</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard -->
+                    <div id="admin-dashboard" class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-chart-line text-emerald-500 mr-3"></i>
+                            Dashboard
+                        </h3>
+                        <p class="text-gray-600 mb-6">The dashboard provides a real-time overview of your platform's performance.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-3">📊 Key Metrics</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• <strong>Total Users</strong> - Registered customers</li>
+                                    <li>• <strong>Total Orders</strong> - All orders placed</li>
+                                    <li>• <strong>Total Revenue</strong> - Earnings in ETB</li>
+                                    <li>• <strong>Active Providers</strong> - Approved providers</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-3">📈 Charts</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• <strong>Revenue Chart</strong> - Monthly earnings</li>
+                                    <li>• <strong>Order Status</strong> - Pie chart breakdown</li>
+                                    <li>• <strong>Recent Orders</strong> - Latest activity</li>
+                                    <li>• <strong>Pending Approvals</strong> - Awaiting action</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management -->
+                    <div id="admin-users" class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-users text-blue-500 mr-3"></i>
+                            User Management
+                        </h3>
+                        <p class="text-gray-600 mb-6">Manage all users including customers, providers, and staff.</p>
+                        
+                        <div class="bg-blue-50 rounded-xl p-5 mb-6">
+                            <h4 class="font-semibold text-gray-900 mb-3">Available Actions</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-search text-blue-500 mr-2"></i>
+                                    Search users by name/phone/email
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-filter text-blue-500 mr-2"></i>
+                                    Filter by role (Admin, Sales, User)
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-toggle-on text-blue-500 mr-2"></i>
+                                    Activate/Deactivate accounts
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-trash text-blue-500 mr-2"></i>
+                                    Delete users
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Management -->
+                    <div id="admin-orders" class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-shopping-bag text-amber-500 mr-3"></i>
+                            Order Management
+                        </h3>
+                        <p class="text-gray-600 mb-6">Track and manage all orders across the platform.</p>
+                        
+                        <h4 class="font-semibold text-gray-900 mb-3">Order Statuses</h4>
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">🕐 Pending</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">👤 Assigned</span>
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full text-sm font-medium">✅ Accepted</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">🔄 In Progress</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-medium">📦 Ready</span>
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm font-medium">🚚 Out for Delivery</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">🎉 Delivered</span>
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-sm font-medium">✔️ Completed</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-medium">🚫 Cancelled</span>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-xl p-5">
+                            <h4 class="font-semibold text-gray-900 mb-3">How to Manage Orders</h4>
+                            <ol class="space-y-2 text-gray-600 text-sm">
+                                <li><strong>1.</strong> Go to <strong>Orders</strong> from the sidebar</li>
+                                <li><strong>2.</strong> Use filters to find specific orders (by status, date, customer)</li>
+                                <li><strong>3.</strong> Click on an order to view details</li>
+                                <li><strong>4.</strong> Assign orders to providers or update status</li>
+                                <li><strong>5.</strong> View order items, delivery address, and payment info</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Provider Management -->
+                    <div id="admin-providers" class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-store text-emerald-500 mr-3"></i>
+                            Provider Management
+                        </h3>
+                        <p class="text-gray-600 mb-6">Manage standard laundry providers and approve new registrations.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-emerald-50 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-3">🧺 Standard Providers</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• View all registered providers</li>
+                                    <li>• Approve/Reject pending applications</li>
+                                    <li>• View provider details & location</li>
+                                    <li>• Monitor order completion stats</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-3">⚠️ Approval Workflow</h4>
+                                <ol class="space-y-2 text-gray-600 text-sm">
+                                    <li><strong>1.</strong> Provider registers via app</li>
+                                    <li><strong>2.</strong> Appears in "Pending" tab</li>
+                                    <li><strong>3.</strong> Admin reviews details</li>
+                                    <li><strong>4.</strong> Approve or Reject with reason</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Categories -->
+                    <div id="admin-categories" class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-th-large text-purple-500 mr-3"></i>
+                            Service Categories
+                        </h3>
+                        <p class="text-gray-600 mb-6">Configure service categories and subcategories shown in the app.</p>
+                        
+                        <div class="bg-purple-50 rounded-xl p-5 mb-6">
+                            <h4 class="font-semibold text-gray-900 mb-3">Category Structure</h4>
+                            <div class="flex items-center text-gray-700 mb-2">
+                                <i class="fas fa-folder text-purple-500 mr-2"></i>
+                                <strong>Category</strong> (e.g., Laundry, Car Wash, Home Cleaning)
+                            </div>
+                            <div class="flex items-center text-gray-700 ml-6">
+                                <i class="fas fa-folder-open text-purple-400 mr-2"></i>
+                                <strong>Subcategory</strong> (e.g., Machine Wash, Hand Wash)
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold text-gray-900 mb-3">Creating a Category</h4>
+                        <ol class="space-y-2 text-gray-600 text-sm">
+                            <li><strong>1.</strong> Click <span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-xs">+ Add Category</span></li>
+                            <li><strong>2.</strong> Enter name (English & Amharic)</li>
+                            <li><strong>3.</strong> Select an icon and color</li>
+                            <li><strong>4.</strong> Add description (optional)</li>
+                            <li><strong>5.</strong> Save the category</li>
+                            <li><strong>6.</strong> Add subcategories by clicking <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">+ Add Subcategory</span></li>
+                        </ol>
+                    </div>
+
+                    <!-- Additional Admin Features -->
+                    <div class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                            <i class="fas fa-cogs text-gray-500 mr-3"></i>
+                            Additional Features
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="border border-gray-200 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i class="fas fa-truck text-blue-500 mr-2"></i>
+                                    Drivers
+                                </h4>
+                                <p class="text-gray-600 text-sm">Manage delivery drivers, assign orders, track performance.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i class="fas fa-credit-card text-green-500 mr-2"></i>
+                                    Payments
+                                </h4>
+                                <p class="text-gray-600 text-sm">View payment history, refunds, and financial reports.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i class="fas fa-chart-bar text-purple-500 mr-2"></i>
+                                    Analytics
+                                </h4>
+                                <p class="text-gray-600 text-sm">Detailed reports on revenue, orders, and user activity.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i class="fas fa-envelope text-red-500 mr-2"></i>
+                                    Bulk Messages
+                                </h4>
+                                <p class="text-gray-600 text-sm">Send SMS notifications to users, providers, or drivers.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i class="fas fa-box text-amber-500 mr-2"></i>
+                                    Items
+                                </h4>
+                                <p class="text-gray-600 text-sm">Manage laundry items and pricing (shirts, pants, etc.).</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-xl p-5">
+                                <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i class="fas fa-sliders-h text-gray-500 mr-2"></i>
+                                    Settings
+                                </h4>
+                                <p class="text-gray-600 text-sm">System configuration, pricing rules, and app settings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sales Agent Guide -->
+                <section id="sales" class="space-y-8">
+                    <div class="bg-blue-600 text-white rounded-2xl p-8">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-user-tie text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold">Sales Agent Guide</h2>
+                                <p class="text-blue-200">Register providers and grow the platform</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Your Dashboard</h3>
+                        <p class="text-gray-600 mb-6">As a sales agent, you see metrics specific to your registrations.</p>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-blue-50 rounded-xl p-5 text-center">
+                                <i class="fas fa-store text-blue-500 text-2xl mb-2"></i>
+                                <p class="text-2xl font-bold text-gray-900">--</p>
+                                <p class="text-gray-600 text-sm">Providers Registered</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5 text-center">
+                                <i class="fas fa-crown text-amber-500 text-2xl mb-2"></i>
+                                <p class="text-2xl font-bold text-gray-900">--</p>
+                                <p class="text-gray-600 text-sm">Premium Providers</p>
+                            </div>
+                            <div class="bg-emerald-50 rounded-xl p-5 text-center">
+                                <i class="fas fa-truck text-emerald-500 text-2xl mb-2"></i>
+                                <p class="text-2xl font-bold text-gray-900">--</p>
+                                <p class="text-gray-600 text-sm">Drivers Registered</p>
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold text-gray-900 mb-3">What You Can Do</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-start bg-gray-50 rounded-xl p-4">
+                                <div class="step-number bg-blue-500 text-white mr-4 flex-shrink-0">1</div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Register Standard Providers</h5>
+                                    <p class="text-gray-600 text-sm">Add laundry shops that will handle customer orders</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start bg-gray-50 rounded-xl p-4">
+                                <div class="step-number bg-blue-500 text-white mr-4 flex-shrink-0">2</div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Register Premium Providers</h5>
+                                    <p class="text-gray-600 text-sm">Add businesses like car wash, home cleaning, office cleaning</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start bg-gray-50 rounded-xl p-4">
+                                <div class="step-number bg-blue-500 text-white mr-4 flex-shrink-0">3</div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900">Register Drivers</h5>
+                                    <p class="text-gray-600 text-sm">Add delivery drivers for pickup and delivery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">
+                            <i class="fas fa-plus-circle text-emerald-500 mr-2"></i>
+                            Registering a Premium Provider
+                        </h3>
+                        
+                        <div class="bg-emerald-50 rounded-xl p-5 mb-6">
+                            <h4 class="font-semibold text-gray-900 mb-3">Step-by-Step Guide</h4>
+                            <ol class="space-y-3 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0 text-sm">1</span>
+                                    <span>Go to <strong>Premium Providers</strong> in the sidebar</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0 text-sm">2</span>
+                                    <span>Click <strong>+ Add Premium Provider</strong> button</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0 text-sm">3</span>
+                                    <span>Fill in company details: <em>Company Name, Contact Person, Phone, Email</em></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0 text-sm">4</span>
+                                    <span>Set location using the map picker</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0 text-sm">5</span>
+                                    <span>Choose monetization type: <strong>Commission</strong> or <strong>Subscription</strong></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number bg-emerald-500 text-white mr-3 flex-shrink-0 text-sm">6</span>
+                                    <span>Click <strong>Register Provider</strong></span>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+                            <h4 class="font-semibold text-amber-800 mb-2 flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i>
+                                Pro Tips
+                            </h4>
+                            <ul class="text-amber-900 text-sm space-y-1">
+                                <li>• Always verify the business location on the map</li>
+                                <li>• Phone format must be: +2519XXXXXXXX</li>
+                                <li>• Commission type means WashLink takes a % of each order</li>
+                                <li>• Subscription type means a monthly/yearly fee</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Premium Providers Section -->
+                <section id="premium" class="space-y-8">
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl p-8">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-crown text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold">Premium Providers</h2>
+                                <p class="text-amber-100">Managing business partners on WashLink</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">What are Premium Providers?</h3>
+                        <p class="text-gray-600 mb-6">Premium providers are businesses that offer specialized cleaning services through the WashLink platform.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-blue-50 rounded-xl p-5">
+                                <i class="fas fa-car text-blue-500 text-2xl mb-2"></i>
+                                <h4 class="font-semibold text-gray-900">Car Wash</h4>
+                                <p class="text-gray-600 text-sm">Interior/exterior cleaning, detailing</p>
+                            </div>
+                            <div class="bg-emerald-50 rounded-xl p-5">
+                                <i class="fas fa-home text-emerald-500 text-2xl mb-2"></i>
+                                <h4 class="font-semibold text-gray-900">Home Cleaning</h4>
+                                <p class="text-gray-600 text-sm">Deep cleaning, regular housekeeping</p>
+                            </div>
+                            <div class="bg-purple-50 rounded-xl p-5">
+                                <i class="fas fa-building text-purple-500 text-2xl mb-2"></i>
+                                <h4 class="font-semibold text-gray-900">Office Cleaning</h4>
+                                <p class="text-gray-600 text-sm">Commercial space cleaning services</p>
+                            </div>
+                            <div class="bg-amber-50 rounded-xl p-5">
+                                <i class="fas fa-sparkles text-amber-500 text-2xl mb-2"></i>
+                                <h4 class="font-semibold text-gray-900">Specialty Services</h4>
+                                <p class="text-gray-600 text-sm">Carpet, upholstery, window cleaning</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">
+                            <i class="fas fa-money-bill-wave text-emerald-500 mr-2"></i>
+                            Monetization Models
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="border-2 border-emerald-200 rounded-xl p-6 bg-emerald-50">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-percent text-emerald-600 text-2xl mr-3"></i>
+                                    <h4 class="text-lg font-bold text-emerald-800">Commission Model</h4>
+                                </div>
+                                <ul class="text-gray-700 space-y-2 text-sm">
+                                    <li>✓ WashLink takes a % of each completed order</li>
+                                    <li>✓ No upfront cost for the provider</li>
+                                    <li>✓ Typically 10-20% commission rate</li>
+                                    <li>✓ Best for new businesses</li>
+                                </ul>
+                            </div>
+                            <div class="border-2 border-blue-200 rounded-xl p-6 bg-blue-50">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-calendar-check text-blue-600 text-2xl mr-3"></i>
+                                    <h4 class="text-lg font-bold text-blue-800">Subscription Model</h4>
+                                </div>
+                                <ul class="text-gray-700 space-y-2 text-sm">
+                                    <li>✓ Fixed monthly/yearly fee</li>
+                                    <li>✓ No commission on orders</li>
+                                    <li>✓ Better for high-volume providers</li>
+                                    <li>✓ Predictable costs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 rounded-xl p-5 mt-6">
+                            <h4 class="font-semibold text-gray-900 mb-2">How to Change Monetization</h4>
+                            <ol class="text-gray-600 text-sm space-y-1">
+                                <li>1. Find the provider in the list</li>
+                                <li>2. Click the <i class="fas fa-cog"></i> settings icon</li>
+                                <li>3. Select Commission or Subscription</li>
+                                <li>4. If commission, set the percentage rate</li>
+                                <li>5. Save changes</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="section-card bg-white rounded-2xl shadow-sm p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">
+                            <i class="fas fa-concierge-bell text-purple-500 mr-2"></i>
+                            Managing Provider Services
+                        </h3>
+                        <p class="text-gray-600 mb-6">Each premium provider can have multiple service offerings.</p>
+                        
+                        <div class="bg-purple-50 rounded-xl p-5">
+                            <h4 class="font-semibold text-gray-900 mb-3">Service Fields</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-tag text-purple-500 mr-2"></i>
+                                    <span><strong>Service Name</strong> - e.g., "Full Car Wash"</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-money-bill text-purple-500 mr-2"></i>
+                                    <span><strong>Price</strong> - Amount in ETB</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-clock text-purple-500 mr-2"></i>
+                                    <span><strong>Duration</strong> - Estimated minutes</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-toggle-on text-purple-500 mr-2"></i>
+                                    <span><strong>Status</strong> - Active/Inactive</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section id="faq" class="space-y-8">
+                    <div class="bg-gray-800 text-white rounded-2xl p-8">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-question-circle text-3xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-3xl font-bold">Frequently Asked Questions</h2>
+                                <p class="text-gray-400">Common questions and answers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <details class="bg-white rounded-xl shadow-sm overflow-hidden group">
+                            <summary class="px-6 py-4 cursor-pointer flex items-center justify-between hover:bg-gray-50">
+                                <span class="font-semibold text-gray-900">How do I reset a user's password?</span>
+                                <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-gray-600">
+                                Go to Users → Find the user → Click Edit → Enter a new password → Save. The user will need to use the new password on their next login.
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-sm overflow-hidden group">
+                            <summary class="px-6 py-4 cursor-pointer flex items-center justify-between hover:bg-gray-50">
+                                <span class="font-semibold text-gray-900">What happens when I reject a provider?</span>
+                                <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-gray-600">
+                                The provider will be notified that their application was rejected. They can reapply with updated information if needed.
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-sm overflow-hidden group">
+                            <summary class="px-6 py-4 cursor-pointer flex items-center justify-between hover:bg-gray-50">
+                                <span class="font-semibold text-gray-900">How do I send a bulk SMS to all users?</span>
+                                <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-gray-600">
+                                Go to Bulk Messages → Select recipient type (Users, Providers, or Drivers) → Write your message → Click Send. Messages are sent via SMS gateway.
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-sm overflow-hidden group">
+                            <summary class="px-6 py-4 cursor-pointer flex items-center justify-between hover:bg-gray-50">
+                                <span class="font-semibold text-gray-900">Can a sales agent see other agents' registrations?</span>
+                                <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-gray-600">
+                                No, sales agents can only see providers and drivers they personally registered. Only admins can see all registrations.
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-sm overflow-hidden group">
+                            <summary class="px-6 py-4 cursor-pointer flex items-center justify-between hover:bg-gray-50">
+                                <span class="font-semibold text-gray-900">How do subscription packages work?</span>
+                                <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-gray-600">
+                                Go to Subscription Packages to create packages with different features and pricing. Premium providers can purchase these packages for monthly/yearly access to the platform.
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-sm overflow-hidden group">
+                            <summary class="px-6 py-4 cursor-pointer flex items-center justify-between hover:bg-gray-50">
+                                <span class="font-semibold text-gray-900">How do I add a new service category?</span>
+                                <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-gray-600">
+                                Go to Service Categories → Click "Add Category" → Fill in the name (English & Amharic), select an icon and color → Save. Then add subcategories as needed.
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <div class="bg-gradient-to-r from-emerald-500 to-blue-500 text-white rounded-2xl p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-2">Need More Help?</h3>
+                    <p class="text-emerald-100 mb-4">Contact the WashLink support team for assistance</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="mailto:support@washlinnk.com" class="bg-white/20 hover:bg-white/30 px-6 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Email Support
+                        </a>
+                        <a href="tel:+251911000000" class="bg-white/20 hover:bg-white/30 px-6 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            Call Support
+                        </a>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2026 WashLink. All rights reserved.</p>
+            <p class="text-sm mt-2">Admin Panel Documentation v1.0</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

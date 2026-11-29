@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endode App – Social Media Management & Promotion Plan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-200: #a7f3d0;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --emerald-900: #064e3b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-700) 50%, var(--emerald-600) 100%);
+            color: #fff;
+            padding: 80px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(52,211,153,.25) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(16,185,129,.2) 0%, transparent 50%);
+        }
+        .hero-content { position: relative; max-width: 720px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: .85;
+            max-width: 560px;
+            margin: 0 auto 32px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .value { font-size: 32px; font-weight: 800; }
+        .hero-stat .label { font-size: 13px; opacity: .7; text-transform: uppercase; letter-spacing: .5px; }
+
+        /* Container */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Section */
+        .section { padding: 64px 0; }
+        .section-title {
+            text-align: center;
+            font-size: clamp(22px, 3.5vw, 32px);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 16px;
+            margin-bottom: 48px;
+        }
+
+        /* Timeline */
+        .timeline { position: relative; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--emerald-400), var(--emerald-600));
+            border-radius: 3px;
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 24px;
+            width: 18px;
+            height: 18px;
+            background: var(--emerald-500);
+            border: 4px solid #fff;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--emerald-200);
+            z-index: 2;
+        }
+
+        .timeline-card {
+            width: calc(50% - 48px);
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+            border: 1px solid var(--gray-200);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .timeline-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,.1);
+        }
+        .timeline-item:nth-child(odd) .timeline-card { margin-right: auto; }
+        .timeline-item:nth-child(even) .timeline-card { margin-left: auto; }
+
+        .month-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 16px;
+        }
+        .month-1 .month-badge { background: #eff6ff; color: #1d4ed8; }
+        .month-2 .month-badge { background: #faf5ff; color: #7c3aed; }
+        .month-3 .month-badge { background: #fefce8; color: #ca8a04; }
+        .month-4 .month-badge { background: var(--emerald-50); color: var(--emerald-700); }
+
+        .timeline-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+
+        .card-section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: var(--gray-500);
+            margin: 16px 0 8px;
+        }
+
+        .card-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .card-list li {
+            font-size: 14px;
+            color: var(--gray-700);
+            padding-left: 22px;
+            position: relative;
+        }
+        .card-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--emerald-500);
+            font-size: 12px;
+        }
+
+        .budget-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: var(--emerald-50);
+            color: var(--emerald-700);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .targets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .target-chip {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 18px 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .service-item:hover {
+            border-color: var(--emerald-400);
+            box-shadow: 0 4px 12px rgba(16,185,129,.12);
+        }
+        .service-check {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--emerald-50);
+            color: var(--emerald-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .service-item span {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        /* Summary Banner */
+        .summary {
+            background: linear-gradient(135deg, var(--emerald-800), var(--emerald-600));
+            border-radius: 20px;
+            padding: 48px 40px;
+            color: #fff;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 48px;
+            margin: 0 24px 64px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .summary-item { text-align: center; }
+        .summary-item .val { font-size: 36px; font-weight: 900; }
+        .summary-item .lbl { font-size: 14px; opacity: .75; margin-top: 4px; }
+
+        /* Posting Schedule */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .schedule-card {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .schedule-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.08);
+        }
+        .schedule-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+        }
+        .schedule-icon.facebook { background: #e8f0fe; }
+        .schedule-icon.instagram { background: #fce7f3; }
+        .schedule-icon.tiktok { background: #f3f4f6; }
+        .schedule-icon.telegram { background: #e0f2fe; }
+        .schedule-platform {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        .schedule-freq {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--emerald-600);
+            margin: 8px 0 2px;
+        }
+        .schedule-label {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        .schedule-details {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--gray-100);
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 24px;
+            color: var(--gray-500);
+            font-size: 14px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before { left: 24px; }
+            .timeline-dot { left: 24px; }
+            .timeline-item,
+            .timeline-item:nth-child(even) { flex-direction: column; padding-left: 56px; }
+            .timeline-card,
+            .timeline-item:nth-child(odd) .timeline-card,
+            .timeline-item:nth-child(even) .timeline-card { width: 100%; margin: 0; }
+            .hero-stats { gap: 24px; }
+            .summary { flex-direction: column; align-items: center; gap: 32px; padding: 36px 24px; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .hero { padding: 40px 24px 32px; }
+            .timeline-card { break-inside: avoid; box-shadow: none; border: 1px solid var(--gray-300); }
+            .summary { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Proposal</div>
+            <h1>Social Media Management &amp; App Download Promotion Plan</h1>
+            <p>A 4-month strategic campaign to grow Endode App downloads, brand awareness, and service bookings.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="value">4</div>
+                    <div class="label">Months</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="value">$500</div>
+                    <div class="label">Ad Budget</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="value">10+</div>
+                    <div class="label">Services</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Monthly Plan -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Campaign Timeline</h2>
+            <p class="section-subtitle">Month-by-month strategy to maximize impact</p>
+
+            <div class="timeline">
+
+                <!-- Month 1 -->
+                <div class="timeline-item month-1">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="month-badge">📣 Month 1</div>
+                        <h3>Brand Awareness</h3>
+
+                        <div class="card-section-label">Objectives</div>
+                        <ul class="card-list">
+                            <li>Introduce Endode to target customers</li>
+                            <li>Build social media presence</li>
+                            <li>Create awareness about laundry &amp; home services</li>
+                        </ul>
+
+                        <div class="card-section-label">Activities</div>
+                        <ul class="card-list">
+                            <li>Create content calendar</li>
+                            <li>3–4 posts per week</li>
+                            <li>2 promotional videos</li>
+                            <li>Facebook &amp; Instagram awareness campaign</li>
+                        </ul>
+
+                        <div class="card-section-label">Targets</div>
+                        <div class="targets">
+                            <span class="target-chip">Reach 20K–30K people</span>
+                            <span class="target-chip">Increase followers</span>
+                            <span class="target-chip">Initial app visits</span>
+                        </div>
+
+                        <div class="budget-tag">💰 $125 Ad Spend</div>
+                    </div>
+                </div>
+
+                <!-- Month 2 -->
+                <div class="timeline-item month-2">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="month-badge">📲 Month 2</div>
+                        <h3>App Download Campaign</h3>
+
+                        <div class="card-section-label">Objectives</div>
+                        <ul class="card-list">
+                            <li>Drive app installations</li>
+                            <li>Educate users about app features</li>
+                        </ul>
+
+                        <div class="card-section-label">Activities</div>
+                        <ul class="card-list">
+                            <li>App feature posts</li>
+                            <li>Customer benefit videos</li>
+                            <li>Download-focused ads</li>
+                            <li>App tutorial content</li>
+                        </ul>
+
+                        <div class="card-section-label">Targets</div>
+                        <div class="targets">
+                            <span class="target-chip">Increase app installs</span>
+                            <span class="target-chip">Improve engagement</span>
+                            <span class="target-chip">Build user interest</span>
+                        </div>
+
+                        <div class="budget-tag">💰 $125 Ad Spend</div>
+                    </div>
+                </div>
+
+                <!-- Month 3 -->
+                <div class="timeline-item month-3">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="month-badge">🔥 Month 3</div>
+                        <h3>Engagement &amp; Conversion</h3>
+
+                        <div class="card-section-label">Objectives</div>
+                        <ul class="card-list">
+                            <li>Turn followers into active users</li>
+                            <li>Encourage service bookings</li>
+                        </ul>
+
+                        <div class="card-section-label">Activities</div>
+                        <ul class="card-list">
+                            <li>Customer testimonials</li>
+                            <li>Service provider success stories</li>
+                            <li>Promotional offers</li>
+                            <li>Retargeting campaigns</li>
+                        </ul>
+
+                        <div class="card-section-label">Targets</div>
+                        <div class="targets">
+                            <span class="target-chip">More bookings</span>
+                            <span class="target-chip">More active users</span>
+                            <span class="target-chip">Higher conversion</span>
+                        </div>
+
+                        <div class="budget-tag">💰 $125 Ad Spend</div>
+                    </div>
+                </div>
+
+                <!-- Month 4 -->
+                <div class="timeline-item month-4">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="month-badge">🚀 Month 4</div>
+                        <h3>Scale &amp; Optimize</h3>
+
+                        <div class="card-section-label">Objectives</div>
+                        <ul class="card-list">
+                            <li>Maximize app downloads</li>
+                            <li>Increase customer retention</li>
+                        </ul>
+
+                        <div class="card-section-label">Activities</div>
+                        <ul class="card-list">
+                            <li>Best-performing ad campaigns</li>
+                            <li>Referral campaigns</li>
+                            <li>Customer reviews</li>
+                            <li>Final performance analysis</li>
+                        </ul>
+
+                        <div class="card-section-label">Targets</div>
+                        <div class="targets">
+                            <span class="target-chip">Strong download growth</span>
+                            <span class="target-chip">Increased bookings</span>
+                            <span class="target-chip">Brand recognition</span>
+                        </div>
+
+                        <div class="budget-tag">💰 $125 Ad Spend</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Included -->
+    <section class="section" style="background:#fff;">
+        <div class="container">
+            <h2 class="section-title">Services Included</h2>
+            <p class="section-subtitle">Complete social media management package</p>
+
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Facebook Management</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Instagram Management</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>TikTok Management</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Content Creation</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Graphic Design</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Content Scheduling</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Community Management</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Monthly Reports</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>App Download Promotion</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-check">✓</div>
+                    <span>Campaign Optimization</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Posting Schedule -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Posting Schedule</h2>
+            <p class="section-subtitle">How often we post on each platform per week</p>
+
+            <div class="schedule-grid">
+                <div class="schedule-card">
+                    <div class="schedule-icon facebook">📘</div>
+                    <div class="schedule-platform">Facebook</div>
+                    <div class="schedule-freq">4×</div>
+                    <div class="schedule-label">posts per week</div>
+                    <div class="schedule-details">
+                        2 image posts<br>
+                        1 video / reel<br>
+                        1 story / carousel
+                    </div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-icon instagram">📸</div>
+                    <div class="schedule-platform">Instagram</div>
+                    <div class="schedule-freq">4×</div>
+                    <div class="schedule-label">posts per week</div>
+                    <div class="schedule-details">
+                        2 feed posts<br>
+                        1 reel<br>
+                        3–4 stories
+                    </div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-icon tiktok">🎵</div>
+                    <div class="schedule-platform">TikTok</div>
+                    <div class="schedule-freq">3×</div>
+                    <div class="schedule-label">posts per week</div>
+                    <div class="schedule-details">
+                        2 short-form videos<br>
+                        1 trending / challenge
+                    </div>
+                </div>
+                <div class="schedule-card">
+                    <div class="schedule-icon telegram">✈️</div>
+                    <div class="schedule-platform">Telegram</div>
+                    <div class="schedule-freq">2×</div>
+                    <div class="schedule-label">posts per week</div>
+                    <div class="schedule-details">
+                        1 promo / update<br>
+                        1 tip / engagement post
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section class="section">
+        <div class="summary">
+            <div class="summary-item">
+                <div class="val">$500</div>
+                <div class="lbl">Total Ad Budget</div>
+            </div>
+            <div class="summary-item">
+                <div class="val">4 Months</div>
+                <div class="lbl">Campaign Duration</div>
+            </div>
+            <div class="summary-item">
+                <div class="val">3 Goals</div>
+                <div class="lbl">Downloads · Awareness · Bookings</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Endode App – Social Media Promotion Plan</p>
+    </footer>
+
+</body>
+</html>

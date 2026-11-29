@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endode – 20 Video Scripts (Amharic) | 30 Seconds</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap');
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --emerald-900: #064e3b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --orange-500: #f97316;
+            --blue-500: #3b82f6;
+            --purple-500: #8b5cf6;
+            --pink-500: #ec4899;
+        }
+
+        body {
+            font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.8;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-700) 50%, var(--emerald-600) 100%);
+            color: #fff;
+            padding: 72px 24px 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(52,211,153,.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(16,185,129,.15) 0%, transparent 50%);
+        }
+        .hero-content { position: relative; max-width: 700px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero h1 {
+            font-size: clamp(26px, 5vw, 44px);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            font-size: 17px;
+            opacity: .85;
+            max-width: 540px;
+            margin: 0 auto 28px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .value { font-size: 32px; font-weight: 800; font-family: 'Inter', sans-serif; }
+        .hero-stat .label { font-size: 13px; opacity: .7; }
+
+        /* Container */
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+        /* Section */
+        .section { padding: 56px 0; }
+        .section-title {
+            text-align: center;
+            font-size: clamp(22px, 3.5vw, 30px);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 6px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 15px;
+            margin-bottom: 40px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Script Cards */
+        .scripts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .script-card {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.04);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .script-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(0,0,0,.1);
+        }
+        .script-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .script-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        .script-meta { flex: 1; }
+        .script-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1.4;
+        }
+        .script-category {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--gray-500);
+            font-family: 'Inter', sans-serif;
+        }
+        .script-duration {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--emerald-50);
+            color: var(--emerald-700);
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+        .script-body { padding: 24px; }
+
+        .scene {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .scene:last-child { margin-bottom: 0; }
+        .scene-time {
+            flex-shrink: 0;
+            width: 56px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            margin-top: 2px;
+        }
+        .scene-content { flex: 1; }
+        .scene-direction {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-style: italic;
+            margin-bottom: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+        .scene-text {
+            font-size: 15px;
+            color: var(--gray-800);
+            line-height: 1.7;
+        }
+        .scene-cta {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 6px 16px;
+            border-radius: 8px;
+            background: var(--emerald-500);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Color rotation for script numbers */
+        .script-card:nth-child(4n+1) .script-number { background: var(--emerald-600); }
+        .script-card:nth-child(4n+2) .script-number { background: var(--blue-500); }
+        .script-card:nth-child(4n+3) .script-number { background: var(--orange-500); }
+        .script-card:nth-child(4n+4) .script-number { background: var(--purple-500); }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 24px;
+            color: var(--gray-500);
+            font-size: 14px;
+            border-top: 1px solid var(--gray-200);
+            font-family: 'Inter', sans-serif;
+        }
+
+        @media (max-width: 600px) {
+            .script-header { flex-wrap: wrap; gap: 10px; padding: 16px; }
+            .script-body { padding: 16px; }
+            .scene { flex-direction: column; gap: 4px; }
+            .hero-stats { gap: 24px; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .script-card { break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Video Scripts</div>
+            <h1>የ Endode አፕ 30 ሰከንድ ቪዲዮ ስክሪፕቶች</h1>
+            <p>ለሶሻል ሚዲያ ማስታወቂያ የተዘጋጁ 20 አጫጭር የቪዲዮ ስክሪፕቶች በአማርኛ</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="value">20</div>
+                    <div class="label">ስክሪፕቶች</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="value">30s</div>
+                    <div class="label">እያንዳንዱ</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="value">🇪🇹</div>
+                    <div class="label">አማርኛ</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">ስክሪፕቶች</h2>
+            <p class="section-subtitle">Each script is optimized for TikTok, Reels &amp; Shorts</p>
+
+            <div class="scripts-grid">
+
+                <!-- Script 1 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">1</div>
+                        <div class="script-meta">
+                            <div class="script-title">ልብስህን አጠብ፣ ጊዜህን አትባክን</div>
+                            <div class="script-category">Brand Awareness</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Hook — person overwhelmed by dirty laundry</div>
+                                <div class="scene-text">ልብስ ማጠብ ሰልችቶህ ይሆን? 🤯</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Show app ordering flow</div>
+                                <div class="scene-text">Endode አፕን ክፈት፣ አገልግሎት ምረጥ፣ ትዕዛዝ ላክ — በ3 ደቂቃ ውስጥ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Clean clothes delivered to door</div>
+                                <div class="scene-text">ንጹህ ልብስህ እስከ ቤትህ ድረስ ይደርሳል። ቀላል፣ ፈጣን፣ ተመጣጣኝ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ልብስህን እኛ እናጥብልህ!</div>
+                                <div class="scene-cta">አሁኑኑ አውርድ 📲</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 2 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">2</div>
+                        <div class="script-meta">
+                            <div class="script-title">ቤትህን ለማፅዳት ጊዜ የለህም?</div>
+                            <div class="script-category">Home Cleaning</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Messy living room</div>
+                                <div class="scene-text">ከስራ ስትመለስ ቤትህ ይህን ይመስላል? 😩</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Open Endode, select home cleaning</div>
+                                <div class="scene-text">Endode አፕ ላይ "የቤት ፅዳት" ን ተጫን — ባለሙያ ወደ ቤትህ ይመጣል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Before/after transformation</div>
+                                <div class="scene-text">ቤትህ በአጭር ጊዜ ውስጥ ያበራል! ✨</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ንጹህ ቤት፣ ደስተኛ ህይወት!</div>
+                                <div class="scene-cta">አሁን ይዘዙ 🏠</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 3 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">3</div>
+                        <div class="script-meta">
+                            <div class="script-title">መኪናህ ይንጹህ ይሁን!</div>
+                            <div class="script-category">Car Wash</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Dusty car close-up</div>
+                                <div class="scene-text">መኪናህ እንዲህ ይታያል? 🚗💨</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Tap car wash in app</div>
+                                <div class="scene-text">Endode ላይ "ካር ዋሽ" ምረጥ — መኪናህ ባለበት ቦታ ይታጠባል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Shiny clean car reveal</div>
+                                <div class="scene-text">ያለ ወረፋ፣ ያለ ጊዜ ብክነት — አዲስ የሚያበራ መኪና!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — መኪናህም ይገባዋል!</div>
+                                <div class="scene-cta">አፕውን አውርድ 🚿</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 4 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">4</div>
+                        <div class="script-meta">
+                            <div class="script-title">ለእናቶች — እረፍት ይገባሻል!</div>
+                            <div class="script-category">Emotional / Mothers</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Tired mother doing chores</div>
+                                <div class="scene-text">እማማ፣ ሁሉንም ነገር ብቻሽን ማድረግ አትችይም 💛</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">She opens Endode and orders laundry</div>
+                                <div class="scene-text">Endode ልብስ ያጥባል፣ ቤት ያፅዳል — አንቺ ዘና በይ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Mom relaxing with kids</div>
+                                <div class="scene-text">ልጆችሽ ጋር ጊዜ አሳልፊ — ስራውን ለ Endode ተዪለት!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ለአንቺ የሚያስብ አፕ! 🤍</div>
+                                <div class="scene-cta">አሁኑኑ አውርጂ 📲</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 5 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">5</div>
+                        <div class="script-meta">
+                            <div class="script-title">ጓደኛህን ጠቁም — ሽልማት አግኝ!</div>
+                            <div class="script-category">Referral Campaign</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Two friends chatting</div>
+                                <div class="scene-text">Endode ን ለጓደኛህ ንገረው — ሁለታችሁም ታተርፋላችሁ! 🎁</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Show referral link sharing</div>
+                                <div class="scene-text">ሊንክህን አጋራ — ጓደኛህ ሲመዘገብ ሽልማት ታገኛለህ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Both friends happy with rewards</div>
+                                <div class="scene-text">አንተም ተጠቃሚ፣ ጓደኛህም ተጠቃሚ — ሁሉም ይደሰታል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ጠቁም ተሸለም! 🏆</div>
+                                <div class="scene-cta">አሁን ጠቁም 🔗</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 6 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">6</div>
+                        <div class="script-meta">
+                            <div class="script-title">ኦፊስህን ንጹህ አድርግ</div>
+                            <div class="script-category">Office Cleaning</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Cluttered office</div>
+                                <div class="scene-text">ንጹህ ኦፊስ = ምርታማ ቀን! 🏢</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">App order for office cleaning</div>
+                                <div class="scene-text">Endode ላይ "ኦፊስ ፅዳት" ን ተጫን — ባለሙያ ቡድን ይመጣል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Sparkling clean office</div>
+                                <div class="scene-text">ሰራተኞችህ በንጹህ አካባቢ ይሰራሉ፣ ደንበኞችህ ይደሰታሉ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ለቢዝነስህ ንጽህና!</div>
+                                <div class="scene-cta">ዛሬ ይዘዙ 💼</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 7 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">7</div>
+                        <div class="script-meta">
+                            <div class="script-title">ከፍተኛ ጥራት ያለው የልብስ ማጠቢያ</div>
+                            <div class="script-category">Premium Laundry</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Expensive suit / dress close-up</div>
+                                <div class="scene-text">ውድ ልብስህን ለማንኛውም ሰው ታሰጣለህ? 🤔</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Premium providers on Endode</div>
+                                <div class="scene-text">Endode ላይ ፕሪሚየም ላውንድሪ አገልግሎት ሰጪዎች አሉ — ባለሙያ እንክብካቤ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Perfectly pressed clothes</div>
+                                <div class="scene-text">ልብስህ እንደ አዲስ ተመልሶ ይመጣል — ንጹህ፣ ተተኮ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ጥራት ያለው አገልግሎት! 👔</div>
+                                <div class="scene-cta">አሁን ይሞክሩ ✨</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 8 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">8</div>
+                        <div class="script-meta">
+                            <div class="script-title">ዋጋው ምን ያህል ነው?</div>
+                            <div class="script-category">Pricing / Transparency</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Person looking confused at prices</div>
+                                <div class="scene-text">"ምን ያህል ነው?" — ሁሉም ሰው የሚጠይቀው ጥያቄ! 💰</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Show price list in app</div>
+                                <div class="scene-text">Endode ላይ ዋጋው ግልጽ ነው — ከማዘዝህ በፊት ታያለህ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Affordable pricing animation</div>
+                                <div class="scene-text">ተመጣጣኝ ዋጋ፣ ምንም ድብቅ ክፍያ — ያየኸው ነው የምትከፍለው!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ግልጽ ዋጋ፣ እውነተኛ አገልግሎት! 💎</div>
+                                <div class="scene-cta">ዋጋ ይመልከቱ 📋</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 9 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">9</div>
+                        <div class="script-meta">
+                            <div class="script-title">አገልግሎት ሰጪ ሁን — ገቢ አግኝ!</div>
+                            <div class="script-category">Provider Recruitment</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Laundry shop owner</div>
+                                <div class="scene-text">ላውንድሪ ወይም የፅዳት ስራ ታውቃለህ? 🧹</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Provider registration flow</div>
+                                <div class="scene-text">Endode ላይ እንደ አገልግሎት ሰጪ ተመዝገብ — ደንበኞች ያገኙሃል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Provider receiving orders, earning money</div>
+                                <div class="scene-text">ብዙ ደንበኞች፣ ብዙ ገቢ — ስራህን ያሳድግልሃል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ስራህን አስፋ! 📈</div>
+                                <div class="scene-cta">አሁን ተመዝገብ 🤝</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 10 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">10</div>
+                        <div class="script-meta">
+                            <div class="script-title">ከየት ነው ያዘዘኸው?</div>
+                            <div class="script-category">Convenience / Delivery</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Person at home on couch</div>
+                                <div class="scene-text">ከቤትህ ሳትወጣ ልብስ ማሳጠብ ትችላለህ! 🛋️</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Ordering from phone, driver picks up</div>
+                                <div class="scene-text">ትዕዛዝ ላክ — ልብስ ከቤትህ ይወሰዳል፣ ታጥቦ ይመለሳል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Delivery at doorstep</div>
+                                <div class="scene-text">Pickup & Delivery — ሁሉም በ Endode!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ከቤትህ ሁሉንም ነገር!</div>
+                                <div class="scene-cta">አፕውን አውርድ 🚀</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 11 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">11</div>
+                        <div class="script-meta">
+                            <div class="script-title">ደንበኛ ምን ይላል?</div>
+                            <div class="script-category">Testimonial</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Customer talking to camera</div>
+                                <div class="scene-text">"Endode ህይወቴን ቀይሮታል!" — ሰላም፣ ደንበኛ ⭐</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Customer shares experience</div>
+                                <div class="scene-text">"በሳምንት 5 ሰዓት እቆጥብ ነበር — አሁን ያንን ጊዜ ለቤተሰቤ አውለዋለሁ!"</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Happy family moment</div>
+                                <div class="scene-text">"አገልግሎቱ እጅግ ጥሩ ነው — ለሁሉም እመክራለሁ!"</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — እኛም ደንበኛችንን እናደርግዎት! 🌟</div>
+                                <div class="scene-cta">አሁን ይሞክሩ 💚</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 12 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">12</div>
+                        <div class="script-meta">
+                            <div class="script-title">ለተማሪዎች — ጊዜህን ለትምህርት</div>
+                            <div class="script-category">Students</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Student surrounded by books and dirty clothes</div>
+                                <div class="scene-text">ትምህርት + ልብስ ማጠብ = ጭንቀት? 📚😫</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Student uses Endode</div>
+                                <div class="scene-text">ልብስህን ለ Endode ስጠው — አንተ ትምህርትህን ተኩር!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Clean clothes back, student studying peacefully</div>
+                                <div class="scene-text">ንጹህ ልብስ + ጥሩ ውጤት — Endode ይረዳሃል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ለተማሪዎች ህይወት ቀላል!</div>
+                                <div class="scene-cta">አውርድ 🎓</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 13 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">13</div>
+                        <div class="script-meta">
+                            <div class="script-title">Express አገልግሎት — ፈጣን ማጠብ!</div>
+                            <div class="script-category">Express Service</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Person panicking — event tomorrow, no clean clothes</div>
+                                <div class="scene-text">ነገ ስብሰባ አለህ — ንጹህ ልብስ የለህም! 😱</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Select Express on Endode</div>
+                                <div class="scene-text">Endode Express — በጣም ፈጣን አገልግሎት! ዛሬ ላክ፣ ዛሬ ተቀበል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Clean suit delivered same day</div>
+                                <div class="scene-text">ልብስህ በሰዓቱ ንጹህ ሆኖ ይመጣል — ችግር ተፈታ! ⚡</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode Express — ፈጣን፣ ጥራት!</div>
+                                <div class="scene-cta">Express ይዘዙ ⚡</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 14 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">14</div>
+                        <div class="script-meta">
+                            <div class="script-title">ከ vs ያለ Endode</div>
+                            <div class="script-category">Comparison / Humor</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–12s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Split screen — left: struggling with laundry</div>
+                                <div class="scene-text">ያለ Endode: ልብስ ማጠብ 3 ሰዓት ⏰😤 ቤት ማፅዳት ሌላ 2 ሰዓት...</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">12–24s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Right: relaxing, Endode handles it</div>
+                                <div class="scene-text">ከ Endode ጋር: 2 ደቂቃ ትዕዛዝ ✅ ቀሪው ጊዜ ለራስህ! ☕😎</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">24–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ልዩነቱ ግልጽ ነው!</div>
+                                <div class="scene-cta">ቀይር — አውርድ 📲</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 15 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">15</div>
+                        <div class="script-meta">
+                            <div class="script-title">እንዴት ነው የምታዝዘው?</div>
+                            <div class="script-category">Tutorial / How-To</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Phone screen recording</div>
+                                <div class="scene-text">Endode ላይ ማዘዝ በጣም ቀላል ነው! ይመልከቱ 👇</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–10s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Step 1</div>
+                                <div class="scene-text">1️⃣ አፕውን ክፈት — አገልግሎት ምረጥ</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">10–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Step 2</div>
+                                <div class="scene-text">2️⃣ ልብስ ወይም አገልግሎት ምረጥ — ወደ ቅርጫት ጨምር</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–22s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Step 3</div>
+                                <div class="scene-text">3️⃣ አድራሻህን ጻፍ — ትዕዛዝ ላክ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">22–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">ይሄ ብቻ! 3 ቀላል ደረጃዎች — Endode!</div>
+                                <div class="scene-cta">አሁን ሞክር 🟢</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 16 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">16</div>
+                        <div class="script-meta">
+                            <div class="script-title">ቅዳሜ — የእረፍት ቀንህ ይሁን!</div>
+                            <div class="script-category">Weekend Promo</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Saturday morning alarm</div>
+                                <div class="scene-text">ቅዳሜ ጠዋት — ልብስ ማጠብ ወይስ እረፍት? 🤷‍♂️</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Person picks phone, orders on Endode</div>
+                                <div class="scene-text">Endode ላይ ትዕዛዝ ላክ — ቅዳሜህን ለራስህ ተጠቀም!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Person enjoying weekend — coffee, park, friends</div>
+                                <div class="scene-text">ቡና ጠጣ☕ ተዝናና — ልብስህ ይጠባል!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ቅዳሜ የእረፍት ቀንህ ይሁን!</div>
+                                <div class="scene-cta">አሁን ላክ 🌤️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 17 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">17</div>
+                        <div class="script-meta">
+                            <div class="script-title">ለጥንዶች — አብረው ይደሰቱ</div>
+                            <div class="script-category">Couples / Lifestyle</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Couple arguing about chores</div>
+                                <div class="scene-text">"ልብሱን ማን ያጥበዋል?" — የቤት ውስጥ ጥያቄ! 😅</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">One partner shows Endode to the other</div>
+                                <div class="scene-text">መልሱ Endode ነው! ማንም ማጠብ አያስፈልገውም! 😄</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Couple happy, spending time together</div>
+                                <div class="scene-text">ጊዜያችሁን ለፍቅር አውሉ — ስራውን ለ Endode ተዉለት! ❤️</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ፍቅር ይበልጣል!</div>
+                                <div class="scene-cta">አብረው አውርዱ 💑</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 18 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">18</div>
+                        <div class="script-meta">
+                            <div class="script-title">ክረምት ልብስ ማድረቅ ከባድ ነው!</div>
+                            <div class="script-category">Seasonal / Rainy Season</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Rain pouring, wet clothes on line</div>
+                                <div class="scene-text">ክረምት + ልብስ = ችግር! ☔😩</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Endode providers have dryers</div>
+                                <div class="scene-text">Endode ላውንድሪዎች ማሽን ድራየር አላቸው — ዝናብ ምንም አይደለም!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Dry, fresh clothes delivered</div>
+                                <div class="scene-text">ልብስህ ደረቅ እና ንጹህ ሆኖ ይመጣል — በማንኛውም ወቅት!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ክረምትም ቢሆን ንጹህ ልብስ!</div>
+                                <div class="scene-cta">አሁን ይዘዙ ☂️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 19 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">19</div>
+                        <div class="script-meta">
+                            <div class="script-title">ሰራተኛ ፈልግ — Endode ላይ</div>
+                            <div class="script-category">Provider Story</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–5s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Provider smiling at camera</div>
+                                <div class="scene-text">"ስሜ አበበ ነው — በ Endode ህይወቴ ተቀይሯል!" 💪</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">5–15s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Provider working, receiving orders</div>
+                                <div class="scene-text">"በየቀኑ ትዕዛዝ እቀበላለሁ — ገቢዬ ጨምሯል፣ ደንበኞቼ ደስተኛ ናቸው!"</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">15–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Provider with happy customers</div>
+                                <div class="scene-text">"Endode ለሰራተኞችም ለደንበኞችም ጠቃሚ ነው!"</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">Endode — ለሁሉም እድል!</div>
+                                <div class="scene-cta">ተመዝገብ 🚀</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script 20 -->
+                <div class="script-card">
+                    <div class="script-header">
+                        <div class="script-number">20</div>
+                        <div class="script-meta">
+                            <div class="script-title">Endode — የኢትዮጵያ #1 አፕ!</div>
+                            <div class="script-category">Brand / Grand Finale</div>
+                        </div>
+                        <div class="script-duration">0:30</div>
+                    </div>
+                    <div class="script-body">
+                        <div class="scene">
+                            <div class="scene-time">0–8s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Montage of all services — laundry, cleaning, car wash</div>
+                                <div class="scene-text">ልብስ ማጠብ ✅ ቤት ማፅዳት ✅ ካር ዋሽ ✅ ኦፊስ ፅዳት ✅</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">8–18s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">Happy customers, providers, drivers</div>
+                                <div class="scene-text">ሺዎች ደንበኞች ይጠቀማሉ — ብዙ አገልግሎት ሰጪዎች ይሰራሉ!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">18–25s</div>
+                            <div class="scene-content">
+                                <div class="scene-direction">App download animation</div>
+                                <div class="scene-text">Endode — ሁሉም ነገር በአንድ አፕ! አውርድ እና ሕይወትህን ቀይር!</div>
+                            </div>
+                        </div>
+                        <div class="scene">
+                            <div class="scene-time">25–30s</div>
+                            <div class="scene-content">
+                                <div class="scene-text">🇪🇹 Endode — Made in Ethiopia, Made for You!</div>
+                                <div class="scene-cta">አሁኑኑ አውርድ 📲🔥</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Endode App — 20 Amharic Video Scripts for Social Media Promotion</p>
+    </footer>
+
+</body>
+</html>

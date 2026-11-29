@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WashLink — Complete Training Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#10B981;--green-dark:#059669;--blue:#3B82F6;--purple:#7C3AED;--orange:#F59E0B;--red:#EF4444;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-500:#6B7280;--gray-700:#374151;--gray-900:#111827;--radius:16px}
+body{font-family:'Inter',sans-serif;background:#0f172a;color:var(--gray-900);overflow:hidden;height:100vh}
+/* Slide System */
+.slide-container{position:relative;width:100%;height:100vh;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 60px;opacity:0;transform:translateX(80px);transition:all .5s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow-y:auto}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:all}
+.slide.prev{opacity:0;transform:translateX(-80px)}
+
+/* Backgrounds */
+.bg-white{background:#fff}.bg-gradient{background:linear-gradient(135deg,#059669,#10B981,#0EA5E9)}.bg-dark{background:#0f172a;color:#fff}
+.bg-soft{background:linear-gradient(180deg,#f0fdf4 0%,#fff 100%)}.bg-purple{background:linear-gradient(135deg,#7C3AED,#4F46E5)}.bg-orange{background:linear-gradient(135deg,#F59E0B,#F97316)}
+.bg-blue{background:linear-gradient(135deg,#3B82F6,#0EA5E9)}.bg-rose{background:linear-gradient(135deg,#F43F5E,#EC4899)}
+
+/* Cover Slide */
+.cover{text-align:center}
+.cover .logo{font-size:80px;margin-bottom:20px}
+.cover h1{font-size:clamp(36px,5vw,64px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:16px;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.cover .subtitle{font-size:clamp(18px,2vw,24px);color:rgba(255,255,255,.85);font-weight:400;max-width:700px;margin:0 auto 30px}
+.cover .badge{display:inline-block;padding:8px 24px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:999px;color:#fff;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3)}
+
+/* Content Slides */
+.slide-header{text-align:center;margin-bottom:40px;width:100%}
+.slide-header .tag{display:inline-block;padding:6px 18px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.tag-green{background:#d1fae5;color:#065f46}.tag-blue{background:#dbeafe;color:#1e40af}.tag-purple{background:#ede9fe;color:#5b21b6}.tag-orange{background:#fef3c7;color:#92400e}.tag-red{background:#fee2e2;color:#991b1b}
+.slide-header h2{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.15;margin-bottom:8px}
+.slide-header p{font-size:18px;color:var(--gray-500);max-width:700px;margin:0 auto}
+
+/* Cards */
+.card-grid{display:grid;gap:20px;width:100%;max-width:1100px}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--gray-200);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.card .icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px;color:var(--gray-900)}
+.card p{font-size:14px;color:var(--gray-500);line-height:1.6}
+.card ul{list-style:none;margin-top:10px}
+.card ul li{font-size:13px;color:var(--gray-500);padding:4px 0;padding-left:20px;position:relative}
+.card ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+
+/* White text slides */
+.bg-gradient h2,.bg-gradient p,.bg-gradient .card h3,.bg-gradient .card p,.bg-dark h2,.bg-dark p,.bg-purple h2,.bg-purple p,.bg-orange h2,.bg-orange p,.bg-blue h2,.bg-blue p,.bg-rose h2,.bg-rose p{color:#fff}
+.bg-gradient .card,.bg-dark .card,.bg-purple .card,.bg-orange .card,.bg-blue .card,.bg-rose .card{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);backdrop-filter:blur(10px)}
+.bg-gradient .card h3,.bg-dark .card h3,.bg-purple .card h3,.bg-orange .card h3,.bg-blue .card h3,.bg-rose .card h3{color:#fff}
+.bg-gradient .card p,.bg-dark .card p,.bg-purple .card p,.bg-orange .card p,.bg-blue .card p,.bg-rose .card p{color:rgba(255,255,255,.8)}
+.bg-gradient .card ul li,.bg-dark .card ul li,.bg-purple .card ul li,.bg-orange .card ul li{color:rgba(255,255,255,.8)}
+.bg-gradient .card ul li::before,.bg-dark .card ul li::before,.bg-purple .card ul li::before{color:#fde68a}
+
+/* Step list */
+.step-list{max-width:800px;width:100%;counter-reset:step}
+.step{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--gray-200);counter-increment:step}
+.step:last-child{border:none}
+.step .num{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.step .step-content h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.step .step-content p{font-size:14px;color:var(--gray-500)}
+
+/* Table */
+.info-table{width:100%;max-width:900px;border-collapse:separate;border-spacing:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-200)}
+.info-table th{background:var(--green);color:#fff;padding:14px 20px;text-align:left;font-size:14px;font-weight:600}
+.info-table td{padding:12px 20px;font-size:14px;border-bottom:1px solid var(--gray-100)}
+.info-table tr:last-child td{border:none}
+.info-table tr:nth-child(even){background:var(--gray-50)}
+
+/* Navigation */
+.nav-bar{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;background:rgba(15,23,42,.92);backdrop-filter:blur(12px);z-index:999;border-top:1px solid rgba(255,255,255,.1)}
+.nav-bar .page-info{color:rgba(255,255,255,.6);font-size:14px;font-weight:500}
+.nav-bar .page-info strong{color:#fff}
+.nav-btn{padding:10px 24px;border:none;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.nav-btn.prev{background:rgba(255,255,255,.1);color:#fff}.nav-btn.prev:hover{background:rgba(255,255,255,.2)}
+.nav-btn.next{background:var(--green);color:#fff}.nav-btn.next:hover{background:var(--green-dark)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+
+/* Progress */
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--green),var(--blue));z-index:999;transition:width .4s ease}
+
+/* TOC */
+.toc{max-width:700px;width:100%}
+.toc-item{display:flex;align-items:center;gap:16px;padding:14px 20px;background:#fff;border-radius:12px;margin-bottom:8px;cursor:pointer;border:1px solid var(--gray-200);transition:all .2s}
+.toc-item:hover{border-color:var(--green);transform:translateX(6px);box-shadow:0 4px 16px rgba(16,185,129,.12)}
+.toc-item .toc-num{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.toc-item span{font-size:15px;font-weight:600;color:var(--gray-700)}
+
+/* Responsive */
+@media(max-width:768px){
+.slide{padding:24px 20px}
+.card-grid{gap:12px}
+.cols-3,.cols-4{grid-template-columns:1fr 1fr}
+.nav-bar{padding:10px 16px}
+}
+@media print{.nav-bar,.progress-bar{display:none}.slide{position:relative;opacity:1;transform:none;pointer-events:all;page-break-after:always;min-height:100vh}}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="slide-container" id="slides">
+
+<!-- SLIDE 0: Cover -->
+<div class="slide bg-gradient cover active" data-index="0">
+  <div class="logo">🧺</div>
+  <h1>WashLink Platform</h1>
+  <p class="subtitle">Complete Training & Documentation Guide — for Admins, Sales Agents, Service Providers, and End Users</p>
+  <div class="badge">📖 Interactive Training Module &mdash; v2.0 &mdash; 2026</div>
+</div>
+
+<!-- SLIDE 1: Table of Contents -->
+<div class="slide bg-soft" data-index="1">
+  <div class="slide-header">
+    <span class="tag tag-green">OVERVIEW</span>
+    <h2>Table of Contents</h2>
+    <p>Click any section to jump directly</p>
+  </div>
+  <div class="toc">
+    <div class="toc-item" onclick="goTo(2)"><div class="toc-num">1</div><span>What is WashLink?</span></div>
+    <div class="toc-item" onclick="goTo(3)"><div class="toc-num">2</div><span>Platform Architecture</span></div>
+    <div class="toc-item" onclick="goTo(4)"><div class="toc-num">3</div><span>Mobile App — Customer Guide</span></div>
+    <div class="toc-item" onclick="goTo(5)"><div class="toc-num">4</div><span>Website — Public Portal</span></div>
+    <div class="toc-item" onclick="goTo(6)"><div class="toc-num">5</div><span>Admin Panel — Overview & Roles</span></div>
+    <div class="toc-item" onclick="goTo(7)"><div class="toc-num">6</div><span>Admin Training — Dashboard & Users</span></div>
+    <div class="toc-item" onclick="goTo(8)"><div class="toc-num">7</div><span>Admin Training — Orders & Payments</span></div>
+    <div class="toc-item" onclick="goTo(9)"><div class="toc-num">8</div><span>Admin Training — Providers & Drivers</span></div>
+    <div class="toc-item" onclick="goTo(10)"><div class="toc-num">9</div><span>Admin Training — Categories, Items & Subscriptions</span></div>
+    <div class="toc-item" onclick="goTo(11)"><div class="toc-num">10</div><span>Sales Agent Training</span></div>
+    <div class="toc-item" onclick="goTo(12)"><div class="toc-num">11</div><span>Service Provider Self-Management</span></div>
+    <div class="toc-item" onclick="goTo(13)"><div class="toc-num">12</div><span>Order Lifecycle & Workflow</span></div>
+    <div class="toc-item" onclick="goTo(14)"><div class="toc-num">13</div><span>Monetization & Billing Models</span></div>
+    <div class="toc-item" onclick="goTo(15)"><div class="toc-num">14</div><span>Security & Best Practices</span></div>
+    <div class="toc-item" onclick="goTo(16)"><div class="toc-num">15</div><span>FAQ & Support</span></div>
+  </div>
+</div>
+
+<!-- SLIDE 2: What is WashLink -->
+<div class="slide bg-white" data-index="2">
+  <div class="slide-header">
+    <span class="tag tag-green">MODULE 1</span>
+    <h2>What is WashLink?</h2>
+    <p>An on-demand laundry & cleaning service marketplace connecting customers with professional service providers</p>
+  </div>
+  <div class="card-grid cols-3">
+    <div class="card"><div class="icon" style="background:#d1fae5">📱</div><h3>Mobile App</h3><p>React Native (Expo) app for customers to browse services, add to cart, place orders, track delivery, and manage their profile.</p></div>
+    <div class="card"><div class="icon" style="background:#dbeafe">🌐</div><h3>Website</h3><p>Public-facing marketing website with service booking, provider registration, about us, team, gallery, and chatbot.</p></div>
+    <div class="card"><div class="icon" style="background:#ede9fe">🖥️</div><h3>Admin Panel</h3><p>Role-based management dashboard for admins, managers, sales agents, and service providers.</p></div>
+    <div class="card"><div class="icon" style="background:#fef3c7">⚙️</div><h3>Backend API</h3><p>FastAPI + MongoDB backend handling auth, orders, providers, payments, analytics, notifications, and subscriptions.</p></div>
+    <div class="card"><div class="icon" style="background:#fee2e2">🚚</div><h3>Delivery System</h3><p>Driver assignment, pickup/delivery tracking, accept/reject workflow, and real-time order status updates.</p></div>
+    <div class="card"><div class="icon" style="background:#e0e7ff">💰</div><h3>Monetization</h3><p>Flexible billing model — starting with a 3-month free trial before transitioning to a package credit system.</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 3: Architecture -->
+<div class="slide bg-dark" data-index="3">
+  <div class="slide-header">
+    <span class="tag tag-blue">MODULE 2</span>
+    <h2>Platform Architecture</h2>
+    <p>How all the pieces fit together</p>
+  </div>
+  <div class="card-grid cols-2" style="max-width:900px">
+    <div class="card">
+      <h3>🗄️ Backend Stack</h3>
+      <ul>
+        <li>FastAPI (Python) — REST API</li>
+        <li>MongoDB + Beanie ODM — Database</li>
+        <li>JWT Authentication — Secure sessions</li>
+        <li>bcrypt — Password hashing</li>
+        <li>Hosted on production server</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📱 Frontend Stack</h3>
+      <ul>
+        <li>React Native (Expo) — Mobile app</li>
+        <li>React + Vite — Admin panel & website</li>
+        <li>Recharts — Analytics visualization</li>
+        <li>Lucide React — Icon system</li>
+        <li>React Hot Toast — Notifications</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>👥 User Roles</h3>
+      <ul>
+        <li><strong>Admin</strong> — Full system access</li>
+        <li><strong>Manager</strong> — Operations management</li>
+        <li><strong>Sales Agent</strong> — Field registration</li>
+        <li><strong>Premium Provider</strong> — Self-service portal</li>
+        <li><strong>Customer</strong> — Mobile app user</li>
+        <li><strong>Driver</strong> — Delivery agent</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔌 API Endpoints</h3>
+      <ul>
+        <li>/api/v1/auth — Login, Register</li>
+        <li>/api/v1/orders — Order lifecycle</li>
+        <li>/api/v1/premium-providers — Provider CRUD</li>
+        <li>/api/v1/items — Service items</li>
+        <li>/api/v1/service-categories — Categories</li>
+        <li>/api/v1/payments — Transactions</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: Mobile App -->
+<div class="slide bg-white" data-index="4">
+  <div class="slide-header">
+    <span class="tag tag-green">MODULE 3</span>
+    <h2>📱 Mobile App — Customer Guide</h2>
+    <p>What customers see and do in the WashLink app</p>
+  </div>
+  <div class="card-grid cols-3">
+    <div class="card"><div class="icon" style="background:#d1fae5">🏠</div><h3>Home Screen</h3><p>Banner carousel, search bar, service categories (Laundry, Cleaning, Car Wash), premium provider listings, and item browsing.</p></div>
+    <div class="card"><div class="icon" style="background:#dbeafe">🛒</div><h3>Cart & Checkout</h3><p>Add items, select quantities, choose pickup/delivery, enter address, add special instructions, and place order.</p></div>
+    <div class="card"><div class="icon" style="background:#ede9fe">📍</div><h3>Service Selection</h3><p>Browse by category → subcategory → provider. See prices, durations, ratings, and provider details before ordering.</p></div>
+    <div class="card"><div class="icon" style="background:#fef3c7">📋</div><h3>My Orders</h3><p>Track order status in real-time: Pending → Assigned → Accepted → In Progress → Ready → Delivered → Completed.</p></div>
+    <div class="card"><div class="icon" style="background:#fee2e2">👤</div><h3>Profile</h3><p>Manage personal info, phone number, address. View order history and update account settings.</p></div>
+    <div class="card"><div class="icon" style="background:#e0e7ff">🌍</div><h3>Multi-Language</h3><p>Supports English and Amharic (አማርኛ). Users switch language via the globe icon in the header.</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 5: Website -->
+<div class="slide bg-gradient" data-index="5">
+  <div class="slide-header">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">MODULE 4</span>
+    <h2>🌐 Website — Public Portal</h2>
+    <p>Marketing site and provider registration</p>
+  </div>
+  <div class="card-grid cols-3" style="max-width:1000px">
+    <div class="card"><h3>Hero & About</h3><p>Landing page with animated hero banner, company mission, and value proposition for WashLink.</p></div>
+    <div class="card"><h3>Services</h3><p>Showcase of all service categories — laundry, dry cleaning, home cleaning, car wash — with descriptions.</p></div>
+    <div class="card"><h3>Provider Registration</h3><p>Self-service form for new service providers to apply. Captures company info, location, capabilities.</p></div>
+    <div class="card"><h3>Online Booking</h3><p>Web-based booking page where customers can schedule pickups and select services without the app.</p></div>
+    <div class="card"><h3>Gallery & Stories</h3><p>Photo gallery and success stories from existing providers to build trust and credibility.</p></div>
+    <div class="card"><h3>Contact & ChatBot</h3><p>Contact form, team section, and AI-powered chatbot for instant customer support.</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 6: Admin Panel Overview -->
+<div class="slide bg-white" data-index="6">
+  <div class="slide-header">
+    <span class="tag tag-purple">MODULE 5</span>
+    <h2>🖥️ Admin Panel — Roles & Access</h2>
+    <p>Who can access what in the management dashboard</p>
+  </div>
+  <table class="info-table">
+    <thead><tr><th>Feature</th><th>Admin</th><th>Manager</th><th>Sales</th><th>Provider</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard & Analytics</td><td>✅</td><td>✅</td><td>✅ (limited)</td><td>✅ (own data)</td></tr>
+      <tr><td>User Management</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Order Management</td><td>✅</td><td>✅</td><td>❌</td><td>✅ (own orders)</td></tr>
+      <tr><td>Providers (Standard)</td><td>✅</td><td>✅</td><td>✅ Register</td><td>❌</td></tr>
+      <tr><td>Premium Providers</td><td>✅</td><td>✅</td><td>✅ Register</td><td>❌</td></tr>
+      <tr><td>Items / Service Catalog</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Service Categories</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Drivers</td><td>✅</td><td>✅</td><td>✅ Register</td><td>❌</td></tr>
+      <tr><td>Payments</td><td>✅</td><td>✅</td><td>❌</td><td>✅ (own)</td></tr>
+      <tr><td>My Profile / Services</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+      <tr><td>My Orders</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+      <tr><td>Subscriptions</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Bulk Messages</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Settings</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SLIDE 7: Admin Dashboard & Users -->
+<div class="slide bg-soft" data-index="7">
+  <div class="slide-header">
+    <span class="tag tag-purple">MODULE 6</span>
+    <h2>Admin: Dashboard & Users</h2>
+    <p>Monitoring KPIs and managing customer accounts</p>
+  </div>
+  <div class="card-grid cols-2" style="max-width:900px">
+    <div class="card">
+      <div class="icon" style="background:#d1fae5">📊</div>
+      <h3>Dashboard</h3>
+      <ul>
+        <li>Total Users, Orders, Revenue, Providers</li>
+        <li>Revenue line chart (6-month trend)</li>
+        <li>Order status pie chart</li>
+        <li>Monthly orders bar chart</li>
+        <li>Quick stats: Pending, Completed Today, Active</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#dbeafe">👥</div>
+      <h3>User Management</h3>
+      <ul>
+        <li>View all registered customers</li>
+        <li>Search by name, email, phone</li>
+        <li>View user details and order history</li>
+        <li>Activate / deactivate accounts</li>
+        <li>Role assignment (admin, manager)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#ede9fe">📈</div>
+      <h3>Analytics</h3>
+      <ul>
+        <li>Revenue breakdown by period</li>
+        <li>Order completion rates</li>
+        <li>Provider performance metrics</li>
+        <li>Customer growth tracking</li>
+        <li>Export data for reporting</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#fef3c7">📢</div>
+      <h3>Bulk Messages</h3>
+      <ul>
+        <li>Send notifications to all users</li>
+        <li>Filter by user segment</li>
+        <li>Promotional announcements</li>
+        <li>Service update notifications</li>
+        <li>Track message delivery status</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: Orders & Payments -->
+<div class="slide bg-blue" data-index="8">
+  <div class="slide-header">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">MODULE 7</span>
+    <h2>Admin: Orders & Payments</h2>
+    <p>Complete order lifecycle management and payment tracking</p>
+  </div>
+  <div class="card-grid cols-2" style="max-width:900px">
+    <div class="card">
+      <h3>📦 Order Management</h3>
+      <ul>
+        <li>View all orders with status filters</li>
+        <li>Search by order ID, customer, provider</li>
+        <li>Assign/reassign orders to providers</li>
+        <li>Update order status manually</li>
+        <li>View order items, addresses, notes</li>
+        <li>Cancel or refund orders</li>
+        <li>Delivery tracking with driver info</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💳 Payment Management</h3>
+      <ul>
+        <li>View all transactions</li>
+        <li>Filter by payment status</li>
+        <li>Payment method tracking</li>
+        <li>Revenue reconciliation</li>
+        <li>Provider payout management</li>
+        <li>Commission calculation</li>
+        <li>Export payment reports</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: Providers & Drivers -->
+<div class="slide bg-white" data-index="9">
+  <div class="slide-header">
+    <span class="tag tag-purple">MODULE 8</span>
+    <h2>Admin: Providers & Drivers</h2>
+    <p>Register, manage, and monitor service providers and delivery drivers</p>
+  </div>
+  <div class="card-grid cols-2" style="max-width:950px">
+    <div class="card">
+      <div class="icon" style="background:#ede9fe">🏢</div>
+      <h3>Standard Providers</h3>
+      <ul>
+        <li>Register individual laundry providers</li>
+        <li>Approve / reject applications</li>
+        <li>Set location on map picker</li>
+        <li>Manage service area radius</li>
+        <li>Track approval status</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#fce7f3">👑</div>
+      <h3>Premium (Company) Providers</h3>
+      <ul>
+        <li>Register companies with full details</li>
+        <li>Auto-generate login password (visible!)</li>
+        <li>Assign service categories</li>
+        <li>Configure monetization model</li>
+        <li>Reset & view provider passwords (🔑)</li>
+        <li>Manage subscription expiry</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#d1fae5">🚗</div>
+      <h3>Driver Management</h3>
+      <ul>
+        <li>Register delivery drivers</li>
+        <li>Set vehicle type and license</li>
+        <li>Assign to delivery zones</li>
+        <li>Track driver availability</li>
+        <li>View delivery history</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#fef3c7">🔑</div>
+      <h3>Password Management</h3>
+      <ul>
+        <li>Generate passwords during creation</li>
+        <li>Password shown in popup dialog</li>
+        <li>Copy to clipboard with one click</li>
+        <li>Reset password anytime via 🔑 icon</li>
+        <li>⚠️ Passwords can't be recovered after</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: Categories, Items, Subscriptions -->
+<div class="slide bg-purple" data-index="10">
+  <div class="slide-header">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">MODULE 9</span>
+    <h2>Categories, Items & Subscriptions</h2>
+    <p>Content management for the service catalog</p>
+  </div>
+  <div class="card-grid cols-3" style="max-width:1000px">
+    <div class="card">
+      <h3>📂 Service Categories</h3>
+      <ul>
+        <li>Create parent categories (Laundry, Cleaning…)</li>
+        <li>Add subcategories under each</li>
+        <li>Set icons, colors, display order</li>
+        <li>Amharic translations supported</li>
+        <li>Activate / deactivate categories</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>👕 Items (Services)</h3>
+      <ul>
+        <li>Add service items (Shirt, Bed Sheet…)</li>
+        <li>Set price in ETB and duration</li>
+        <li>Upload item images</li>
+        <li>Assign to categories</li>
+        <li>Toggle active status</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💎 Subscription Packages</h3>
+      <ul>
+        <li>Create tiered plans for providers</li>
+        <li>Set pricing (monthly/yearly)</li>
+        <li>Define feature limits per plan</li>
+        <li>Manage active subscriptions</li>
+        <li>Track expiry and renewals</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: Sales Agent -->
+<div class="slide bg-orange" data-index="11">
+  <div class="slide-header">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">MODULE 10</span>
+    <h2>🧑‍💼 Sales Agent Training</h2>
+    <p>Field registration guide for sales team members</p>
+  </div>
+  <div class="step-list" style="background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:16px;padding:30px;border:1px solid rgba(255,255,255,.2)">
+    <div class="step"><div class="num">1</div><div class="step-content"><h4>Login to Admin Panel</h4><p style="color:rgba(255,255,255,.8)">Use your sales agent credentials. You'll see the Sales Dashboard with your registration counts.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.15)"><div class="num">2</div><div class="step-content"><h4>Register Standard Providers</h4><p style="color:rgba(255,255,255,.8)">Go to Providers → Add Provider. Fill in business name, owner details, phone, location (use map pin), and submit.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.15)"><div class="num">3</div><div class="step-content"><h4>Register Premium Providers</h4><p style="color:rgba(255,255,255,.8)">Go to Premium Providers → Add. Fill company details, select service categories, generate password. <strong>IMPORTANT: Copy the password shown in the dialog!</strong></p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.15)"><div class="num">4</div><div class="step-content"><h4>Register Drivers</h4><p style="color:rgba(255,255,255,.8)">Go to Drivers → Add Driver. Enter name, phone, vehicle type, license number, and assign to a zone.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.15)"><div class="num">5</div><div class="step-content"><h4>Track Your Registrations</h4><p style="color:rgba(255,255,255,.8)">Your Dashboard shows how many providers, premium providers, and drivers you've registered. Use this for performance tracking.</p></div></div>
+  </div>
+</div>
+
+<!-- SLIDE 12: Provider Self-Management -->
+<div class="slide bg-white" data-index="12">
+  <div class="slide-header">
+    <span class="tag tag-green">MODULE 11</span>
+    <h2>🏢 Provider Self-Management</h2>
+    <p>How premium service providers manage their own business</p>
+  </div>
+  <div class="card-grid cols-3" style="max-width:1000px">
+    <div class="card">
+      <div class="icon" style="background:#d1fae5">👤</div>
+      <h3>My Profile</h3>
+      <ul>
+        <li>Edit company name & trade name</li>
+        <li>Update contact person details</li>
+        <li>Set location on interactive map</li>
+        <li>Configure equipment & capabilities</li>
+        <li>Set max daily orders & hours</li>
+        <li>View monetization status</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#dbeafe">📦</div>
+      <h3>My Services</h3>
+      <ul>
+        <li>View all service offerings</li>
+        <li>Add new services with pricing</li>
+        <li>Edit price, duration, description</li>
+        <li>Toggle services active/inactive</li>
+        <li>Filter and search services</li>
+        <li>Bulk save all changes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#ede9fe">📋</div>
+      <h3>My Orders</h3>
+      <ul>
+        <li>View orders assigned to you</li>
+        <li>Accept or reject new assignments</li>
+        <li>Progress orders through workflow</li>
+        <li>Track order counts and stats</li>
+        <li>Filter by status</li>
+        <li>View customer details & notes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: Order Lifecycle -->
+<div class="slide bg-dark" data-index="13">
+  <div class="slide-header">
+    <span class="tag tag-blue">MODULE 12</span>
+    <h2>📦 Order Lifecycle</h2>
+    <p>The complete journey of an order from placement to completion</p>
+  </div>
+  <div class="step-list" style="background:rgba(255,255,255,.06);border-radius:16px;padding:30px;border:1px solid rgba(255,255,255,.1);max-width:800px">
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#F59E0B">1</div><div class="step-content"><h4 style="color:#fff">🕐 Pending</h4><p>Customer places order via mobile app. Order appears in admin panel.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#3B82F6">2</div><div class="step-content"><h4 style="color:#fff">👤 Assigned</h4><p>Admin or system assigns order to a service provider based on location and category.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#6366F1">3</div><div class="step-content"><h4 style="color:#fff">✅ Accepted</h4><p>Provider reviews and accepts the order. Can also reject with a reason.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#7C3AED">4</div><div class="step-content"><h4 style="color:#fff">🔄 In Progress</h4><p>Provider starts processing — washing, cleaning, ironing, etc.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#0EA5E9">5</div><div class="step-content"><h4 style="color:#fff">📦 Ready for Pickup</h4><p>Items are ready. If delivery, a driver is assigned for pickup from provider.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#F97316">6</div><div class="step-content"><h4 style="color:#fff">🚚 Out for Delivery</h4><p>Driver picks up items and heads to customer's delivery address.</p></div></div>
+    <div class="step" style="border-color:rgba(255,255,255,.1)"><div class="num" style="background:#10B981">7</div><div class="step-content"><h4 style="color:#fff">🎉 Completed</h4><p>Customer receives items. Order is marked complete. Payment is finalized.</p></div></div>
+  </div>
+</div>
+
+<!-- SLIDE 14: Monetization -->
+<div class="slide bg-white" data-index="14">
+  <div class="slide-header">
+    <span class="tag tag-orange">MODULE 13</span>
+    <h2>💰 Monetization & Billing</h2>
+    <p>Flexible business models for service providers</p>
+  </div>
+  <div class="card-grid cols-2" style="max-width:800px">
+    <div class="card" style="border-left:4px solid #10B981">
+      <div class="icon" style="background:#d1fae5">🎁</div>
+      <h3>3-Month Free Trial</h3>
+      <p>All new service providers receive an initial grace period.</p>
+      <ul>
+        <li>Free usage for the first 3 months</li>
+        <li>No upfront costs or commissions</li>
+        <li>Full access to platform features</li>
+        <li>Build customer base risk-free</li>
+        <li>Automatic transition after trial ends</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #3B82F6">
+      <div class="icon" style="background:#dbeafe">🎟️</div>
+      <h3>Package Credit Model</h3>
+      <p>Pay-as-you-go system based on pre-purchased credits.</p>
+      <ul>
+        <li>Buy credit packages in advance</li>
+        <li>Credits deducted per successful order</li>
+        <li>No rigid monthly subscription fees</li>
+        <li>Top up credits anytime via admin</li>
+        <li>Auto-pauses service if credits reach zero</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: Security -->
+<div class="slide bg-rose" data-index="15">
+  <div class="slide-header">
+    <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">MODULE 14</span>
+    <h2>🔒 Security & Best Practices</h2>
+    <p>Keep the platform safe and running smoothly</p>
+  </div>
+  <div class="card-grid cols-3" style="max-width:1000px">
+    <div class="card">
+      <h3>🔐 Authentication</h3>
+      <ul>
+        <li>JWT token-based login</li>
+        <li>Passwords hashed with bcrypt</li>
+        <li>Role-based access control</li>
+        <li>Session expiry management</li>
+        <li>Never share your credentials</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🛡️ Data Safety</h3>
+      <ul>
+        <li>All API calls over HTTPS</li>
+        <li>Credentials stored in .env only</li>
+        <li>Database access restricted</li>
+        <li>Regular backups recommended</li>
+        <li>Input validation on all forms</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>✅ Best Practices</h3>
+      <ul>
+        <li>Copy passwords immediately on creation</li>
+        <li>Use strong, unique passwords</li>
+        <li>Log out when leaving workstation</li>
+        <li>Report unusual activity</li>
+        <li>Keep the app updated</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: FAQ -->
+<div class="slide bg-soft" data-index="16">
+  <div class="slide-header">
+    <span class="tag tag-green">MODULE 15</span>
+    <h2>❓ FAQ & Support</h2>
+  </div>
+  <div class="card-grid cols-2" style="max-width:900px">
+    <div class="card"><h3>How do I reset a provider's password?</h3><p>Go to Premium Providers page → click the 🔑 (key) icon on the provider's card → confirm → copy the new password from the dialog.</p></div>
+    <div class="card"><h3>Why can't a provider post services?</h3><p>Check their monetization status. Their free trial may have ended, or their package credits might be at zero. Top up their credits from the admin's monetization settings.</p></div>
+    <div class="card"><h3>How do I add a new service category?</h3><p>Go to Service Categories → click Add Category. Fill in the name (English + Amharic), icon, color, and save. Then add subcategories under it.</p></div>
+    <div class="card"><h3>How does a customer place an order?</h3><p>They open the mobile app → browse categories → select a provider → add items to cart → choose pickup/delivery → enter address → place order.</p></div>
+    <div class="card"><h3>How do I assign an order to a provider?</h3><p>Go to Orders → open the order → use the assign dropdown to select a provider in the service area → confirm assignment.</p></div>
+    <div class="card"><h3>Who do I contact for technical issues?</h3><p>Contact the WashLink technical team via the admin panel's contact channel or email the system administrator.</p></div>
+  </div>
+</div>
+
+<!-- SLIDE 17: Thank You -->
+<div class="slide bg-gradient cover" data-index="17">
+  <div class="logo">✅</div>
+  <h1>Training Complete!</h1>
+  <p class="subtitle">You now have a comprehensive understanding of the WashLink platform. Use the navigation below to review any section.</p>
+  <div class="badge">🧺 WashLink — Powering Modern Laundry & Cleaning Services</div>
+</div>
+
+</div><!-- /slides -->
+
+<!-- Navigation Bar -->
+<div class="nav-bar">
+  <button class="nav-btn prev" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+  <div class="page-info"><strong id="currentPage">1</strong> / <span id="totalPages">18</span></div>
+  <button class="nav-btn next" id="nextBtn" onclick="navigate(1)">Next →</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+document.getElementById('totalPages').textContent = total;
+
+function goTo(index) {
+  if (index < 0 || index >= total) return;
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'prev');
+    if (i === index) s.classList.add('active');
+    else if (i < index) s.classList.add('prev');
+  });
+  current = index;
+  document.getElementById('currentPage').textContent = current + 1;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+  document.getElementById('progress').style.width = ((current / (total - 1)) * 100) + '%';
+}
+
+function navigate(dir) { goTo(current + dir); }
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); navigate(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); }
+  if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+});
+
+// Touch swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+document.addEventListener('touchend', (e) => {
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 60) navigate(diff > 0 ? 1 : -1);
+});
+
+goTo(0);
+</script>
+</body>
+</html>

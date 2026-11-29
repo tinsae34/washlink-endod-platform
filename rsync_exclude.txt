@@ -1,0 +1,32 @@
+
+# Dependencies
+node_modules/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+.expo/
+.next/
+out/
+coverage/
+
+# IDE & Config
+.git/
+.vscode/
+.idea/
+.DS_Store
+*.log
+.env
+.env.local
+
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
