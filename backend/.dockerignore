@@ -1,0 +1,110 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+test/
+*.test
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Documentation
+*.md
+docs/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Scripts that are not needed in production
+scripts/
+*.py.backup
+*.py~
+
+# Development files
+debug_*.py
+test_*.py
+seed_*.py
+migrate_*.py
+import_*.py
+check_*.py
+inspect_*.py
+verify_*.py
+force_*.py
+dump_*.py
+fix_*.py
+clean_*.py
+create_sales*.py
+add_premium_laundry_category.py
+hanuni.py
+
+# JSON data files
+*.json
+!package.json
+
+# Excel files
+*.xlsx
+*.xls
+
+# HTML files
+*.html
+
+# Deployment scripts (already on VPS)
+deploy_*.sh
+deploy_*.ps1
+restart_*.sh
+sync_*.sh
+zip-*.ps1
+
+# Docker files (not needed inside container)
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Markdown documentation
+*.md
+
+# Example files
+*.example
+
+# Node modules (if any)
+node_modules/
