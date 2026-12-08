@@ -1,61 +1,265 @@
-# PowerShell Deployment Script for Backend
-# Uploads backend files directly to VPS at 116.203.128.35
+# ===================================
+# Bercha Backend Deployment Script (PowerShell)
+# ===================================
 
-$VPS_IP = "116.203.128.35"
-$VPS_USER = "root"  # Change this to your VPS username
-$VPS_PATH = "/var/www/backend"  # Change this to your desired deployment path
+param(
+    [Parameter(Position=0)]
+    [ValidateSet('deploy', 'status', 'logs', 'restart', 'stop', 'backup', 'build', 'menu')]
+    [string]$Command = 'menu',
+    
+    [Parameter(Position=1)]
+    [string]$Service = 'backend'
+)
 
-Write-Host "Starting deployment to VPS: $VPS_IP"
+# Configuration
+$DEPLOY_USER = if ($env:DEPLOY_USER) { $env:DEPLOY_USER } else { "root" }
+$VPS_HOST = if ($env:VPS_HOST) { $env:VPS_HOST } else { "your-vps-ip-or-domain" }
+$DEPLOY_PATH = if ($env:DEPLOY_PATH) { $env:DEPLOY_PATH } else { "/opt/bercha/backend" }
+$PROJECT_NAME = "bercha-backend"
 
-# Read deployment URL/port from local .env (fallbacks keep script usable)
-$PORT = "5000"
-$BACKEND_API_URL = "http://${VPS_IP}:$PORT"
-if (Test-Path ".env") {
-    $envLines = Get-Content ".env"
-    $portLine = $envLines | Where-Object { $_ -match '^PORT=' } | Select-Object -First 1
-    $urlLine = $envLines | Where-Object { $_ -match '^BACKEND_API_URL=' } | Select-Object -First 1
+# Functions
+function Write-Info {
+    param([string]$Message)
+    Write-Host "[INFO] $Message" -ForegroundColor Blue
+}
 
-    if ($portLine) {
-        $PORT = ($portLine -split '=', 2)[1]
+function Write-Success {
+    param([string]$Message)
+    Write-Host "[SUCCESS] $Message" -ForegroundColor Green
+}
+
+function Write-Warning {
+    param([string]$Message)
+    Write-Host "[WARNING] $Message" -ForegroundColor Yellow
+}
+
+function Write-Error {
+    param([string]$Message)
+    Write-Host "[ERROR] $Message" -ForegroundColor Red
+}
+
+# Check if .env exists
+function Test-EnvFile {
+    if (-not (Test-Path ".env")) {
+        Write-Error ".env file not found!"
+        Write-Info "Please create .env file from .env.production template"
+        exit 1
     }
-    if ($urlLine) {
-        $BACKEND_API_URL = ($urlLine -split '=', 2)[1]
+    Write-Success ".env file found"
+}
+
+# Build Docker image locally
+function Build-Local {
+    Write-Info "Building Docker image locally..."
+    docker build -t "${PROJECT_NAME}:latest" .
+    if ($LASTEXITCODE -eq 0) {
+        Write-Success "Docker image built successfully"
     } else {
-        $BACKEND_API_URL = "http://${VPS_IP}:$PORT"
+        Write-Error "Docker build failed"
+        exit 1
     }
 }
 
-# Create deployment directory on VPS
-Write-Host "Creating deployment directory on VPS..."
-ssh $VPS_USER@$VPS_IP "mkdir -p $VPS_PATH"
+# Deploy to VPS
+function Deploy-ToVPS {
+    Write-Info "Deploying to VPS: $VPS_HOST"
+    
+    # Create deployment directory
+    Write-Info "Creating deployment directory..."
+    ssh "$DEPLOY_USER@$VPS_HOST" "mkdir -p $DEPLOY_PATH"
+    
+    # Copy files
+    Write-Info "Copying files to VPS..."
+    
+    if (Get-Command rsync -ErrorAction SilentlyContinue) {
+        rsync -avz --delete `
+            --exclude 'node_modules' `
+            --exclude '.git' `
+            --exclude '*.tar.gz' `
+            --exclude '*.zip' `
+            --exclude 'uploads/*' `
+            --exclude '*.log' `
+            ./ "$DEPLOY_USER@${VPS_HOST}:$DEPLOY_PATH/"
+    } else {
+        Write-Warning "rsync not found, using scp..."
+        scp -r * "$DEPLOY_USER@${VPS_HOST}:$DEPLOY_PATH/"
+    }
+    
+    if ($LASTEXITCODE -eq 0) {
+        Write-Success "Files copied successfully"
+    } else {
+        Write-Error "File copy failed"
+        exit 1
+    }
+    
+    # Deploy on VPS
+    Write-Info "Starting deployment on VPS..."
+    $deployScript = @"
+set -e
+cd $DEPLOY_PATH
 
-# Upload backend files (excluding node_modules and other unnecessary files)
-Write-Host "Uploading backend files..."
+echo 'Stopping existing containers...'
+docker compose down || true
 
-# Core files
-scp package.json "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp package-lock.json "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp index.js "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp .env "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp config.example.js "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp README.md "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp sampleData.js "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp seedShops.js "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp test-chapa.js "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp telegramBot.js "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
+echo 'Building and starting services...'
+docker compose up -d --build
 
-# Upload directories
-scp -r controllers/ "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp -r models/ "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp -r routes/ "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp -r service/ "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
-scp -r uploads/ "${VPS_USER}@${VPS_IP}:${VPS_PATH}/"
+echo 'Checking service status...'
+docker compose ps
 
-Write-Host "Installing dependencies on VPS..."
-ssh $VPS_USER@$VPS_IP "cd $VPS_PATH && npm install --production"
+echo 'Recent logs:'
+docker compose logs --tail=50
+"@
+    
+    $deployScript | ssh "$DEPLOY_USER@$VPS_HOST" bash
+    
+    if ($LASTEXITCODE -eq 0) {
+        Write-Success "Deployment completed!"
+        Write-Info "Access your API at: http://${VPS_HOST}:5000"
+    } else {
+        Write-Error "Deployment failed"
+        exit 1
+    }
+}
 
-Write-Host "Setting up PM2 process manager..."
-ssh $VPS_USER@$VPS_IP "cd $VPS_PATH && pm2 delete backend 2>/dev/null || true && pm2 start index.js --name backend"
+# Check status
+function Get-Status {
+    Write-Info "Checking deployment status on $VPS_HOST..."
+    $statusScript = @"
+cd $DEPLOY_PATH
+docker compose ps
+docker compose logs --tail=20
+"@
+    $statusScript | ssh "$DEPLOY_USER@$VPS_HOST" bash
+}
 
-Write-Host "Deployment completed successfully!"
-Write-Host "Your backend is now running on: $BACKEND_API_URL"
+# View logs
+function Get-Logs {
+    param([string]$ServiceName = 'backend')
+    Write-Info "Viewing logs from $VPS_HOST..."
+    ssh "$DEPLOY_USER@$VPS_HOST" "cd $DEPLOY_PATH && docker compose logs -f $ServiceName"
+}
+
+# Restart services
+function Restart-Services {
+    Write-Info "Restarting services on $VPS_HOST..."
+    ssh "$DEPLOY_USER@$VPS_HOST" "cd $DEPLOY_PATH && docker compose restart"
+    if ($LASTEXITCODE -eq 0) {
+        Write-Success "Services restarted"
+    }
+}
+
+# Stop services
+function Stop-Services {
+    Write-Warning "Stopping services on $VPS_HOST..."
+    $confirm = Read-Host "Are you sure? (yes/no)"
+    if ($confirm -eq "yes") {
+        ssh "$DEPLOY_USER@$VPS_HOST" "cd $DEPLOY_PATH && docker compose down"
+        if ($LASTEXITCODE -eq 0) {
+            Write-Success "Services stopped"
+        }
+    }
+}
+
+# Backup database
+function Backup-Database {
+    Write-Info "Creating database backup on $VPS_HOST..."
+    $backupName = "bercha_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+    $backupScript = @"
+cd $DEPLOY_PATH
+mkdir -p backups
+docker compose exec -T mysql mysqldump -u root -p\`$MYSQL_ROOT_PASSWORD bercha | gzip > backups/${backupName}.sql.gz
+echo "Backup saved to: backups/${backupName}.sql.gz"
+"@
+    $backupScript | ssh "$DEPLOY_USER@$VPS_HOST" bash
+    if ($LASTEXITCODE -eq 0) {
+        Write-Success "Database backup completed"
+    }
+}
+
+# Main menu
+function Show-Menu {
+    Write-Host ""
+    Write-Host "╔════════════════════════════════════════╗" -ForegroundColor Green
+    Write-Host "║   Bercha Backend Deployment Tool      ║" -ForegroundColor Green
+    Write-Host "╚════════════════════════════════════════╝" -ForegroundColor Green
+    Write-Host ""
+    Write-Host "1) Deploy to VPS"
+    Write-Host "2) Check Status"
+    Write-Host "3) View Logs"
+    Write-Host "4) Restart Services"
+    Write-Host "5) Stop Services"
+    Write-Host "6) Backup Database"
+    Write-Host "7) Build Locally"
+    Write-Host "8) Exit"
+    Write-Host ""
+    
+    $choice = Read-Host "Select an option"
+    
+    switch ($choice) {
+        "1" {
+            Test-EnvFile
+            Deploy-ToVPS
+        }
+        "2" {
+            Get-Status
+        }
+        "3" {
+            $service = Read-Host "Service name (default: backend)"
+            if ([string]::IsNullOrWhiteSpace($service)) { $service = "backend" }
+            Get-Logs -ServiceName $service
+        }
+        "4" {
+            Restart-Services
+        }
+        "5" {
+            Stop-Services
+        }
+        "6" {
+            Backup-Database
+        }
+        "7" {
+            Test-EnvFile
+            Build-Local
+        }
+        "8" {
+            Write-Info "Goodbye!"
+            exit 0
+        }
+        default {
+            Write-Error "Invalid option"
+        }
+    }
+    
+    Show-Menu
+}
+
+# Main execution
+switch ($Command) {
+    'deploy' {
+        Test-EnvFile
+        Deploy-ToVPS
+    }
+    'status' {
+        Get-Status
+    }
+    'logs' {
+        Get-Logs -ServiceName $Service
+    }
+    'restart' {
+        Restart-Services
+    }
+    'stop' {
+        Stop-Services
+    }
+    'backup' {
+        Backup-Database
+    }
+    'build' {
+        Test-EnvFile
+        Build-Local
+    }
+    'menu' {
+        Show-Menu
+    }
+}

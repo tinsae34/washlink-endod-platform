@@ -1,51 +1,239 @@
 #!/bin/bash
 
-# VPS Deployment Script for Backend
-# Uploads backend files directly to VPS at 116.203.128.35
+# ===================================
+# Bercha Backend Deployment Script
+# ===================================
 
-VPS_IP="116.203.128.35"
-VPS_USER="root"  # Change this to your VPS username
-VPS_PATH="/var/www/backend"  # Change this to your desired deployment path
+set -e
 
-echo "Starting deployment to VPS: $VPS_IP"
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
 
-# Read deployment URL/port from local .env (fallbacks keep script usable)
-PORT=$(grep -E '^PORT=' .env | cut -d'=' -f2-)
-BACKEND_API_URL=$(grep -E '^BACKEND_API_URL=' .env | cut -d'=' -f2-)
-PORT=${PORT:-5000}
-BACKEND_API_URL=${BACKEND_API_URL:-http://$VPS_IP:$PORT}
+# Configuration
+DEPLOY_USER="${DEPLOY_USER:-root}"
+VPS_HOST="${VPS_HOST:-your-vps-ip-or-domain}"
+DEPLOY_PATH="${DEPLOY_PATH:-/opt/bercha/backend}"
+PROJECT_NAME="bercha-backend"
 
-# Create deployment directory on VPS
-echo "Creating deployment directory on VPS..."
-ssh $VPS_USER@$VPS_IP "mkdir -p $VPS_PATH"
+# Functions
+print_info() {
+    echo -e "${BLUE}[INFO]${NC} $1"
+}
 
-# Upload backend files (excluding node_modules and other unnecessary files)
-echo "Uploading backend files..."
+print_success() {
+    echo -e "${GREEN}[SUCCESS]${NC} $1"
+}
 
-# Core files
-scp package.json $VPS_USER@$VPS_IP:$VPS_PATH/
-scp package-lock.json $VPS_USER@$VPS_IP:$VPS_PATH/
-scp index.js $VPS_USER@$VPS_IP:$VPS_PATH/
-scp .env $VPS_USER@$VPS_IP:$VPS_PATH/
-scp config.example.js $VPS_USER@$VPS_IP:$VPS_PATH/
-scp README.md $VPS_USER@$VPS_IP:$VPS_PATH/
-scp sampleData.js $VPS_USER@$VPS_IP:$VPS_PATH/
-scp seedShops.js $VPS_USER@$VPS_IP:$VPS_PATH/
-scp test-chapa.js $VPS_USER@$VPS_IP:$VPS_PATH/
-scp telegramBot.js $VPS_USER@$VPS_IP:$VPS_PATH/
+print_warning() {
+    echo -e "${YELLOW}[WARNING]${NC} $1"
+}
 
-# Upload directories
-scp -r controllers/ $VPS_USER@$VPS_IP:$VPS_PATH/
-scp -r models/ $VPS_USER@$VPS_IP:$VPS_PATH/
-scp -r routes/ $VPS_USER@$VPS_IP:$VPS_PATH/
-scp -r service/ $VPS_USER@$VPS_IP:$VPS_PATH/
-scp -r uploads/ $VPS_USER@$VPS_IP:$VPS_PATH/
+print_error() {
+    echo -e "${RED}[ERROR]${NC} $1"
+}
 
-echo "Installing dependencies on VPS..."
-ssh $VPS_USER@$VPS_IP "cd $VPS_PATH && npm install --production"
+# Check if .env exists
+check_env_file() {
+    if [ ! -f ".env" ]; then
+        print_error ".env file not found!"
+        print_info "Please create .env file from .env.production template"
+        exit 1
+    fi
+    print_success ".env file found"
+}
 
-echo "Setting up PM2 process manager..."
-ssh $VPS_USER@$VPS_IP "cd $VPS_PATH && pm2 delete backend 2>/dev/null || true && pm2 start index.js --name backend"
+# Build Docker image locally
+build_local() {
+    print_info "Building Docker image locally..."
+    docker build -t ${PROJECT_NAME}:latest .
+    print_success "Docker image built successfully"
+}
 
-echo "Deployment completed successfully!"
-echo "Your backend is now running on: $BACKEND_API_URL"
+# Deploy to VPS
+deploy_to_vps() {
+    print_info "Deploying to VPS: ${VPS_HOST}"
+    
+    # Create deployment directory
+    print_info "Creating deployment directory..."
+    ssh ${DEPLOY_USER}@${VPS_HOST} "mkdir -p ${DEPLOY_PATH}"
+    
+    # Copy files
+    print_info "Copying files to VPS..."
+    rsync -avz --delete \
+        --exclude 'node_modules' \
+        --exclude '.git' \
+        --exclude '*.tar.gz' \
+        --exclude '*.zip' \
+        --exclude 'uploads/*' \
+        --exclude '*.log' \
+        ./ ${DEPLOY_USER}@${VPS_HOST}:${DEPLOY_PATH}/
+    
+    print_success "Files copied successfully"
+    
+    # Deploy on VPS
+    print_info "Starting deployment on VPS..."
+    ssh ${DEPLOY_USER}@${VPS_HOST} << EOF
+        set -e
+        cd ${DEPLOY_PATH}
+        
+        # Stop existing containers
+        echo "Stopping existing containers..."
+        docker compose down || true
+        
+        # Build and start services
+        echo "Building and starting services..."
+        docker compose up -d --build
+        
+        # Show status
+        echo "Checking service status..."
+        docker compose ps
+        
+        # Show logs
+        echo "Recent logs:"
+        docker compose logs --tail=50
+EOF
+    
+    print_success "Deployment completed!"
+    print_info "Access your API at: http://${VPS_HOST}:5000"
+}
+
+# Check status
+check_status() {
+    print_info "Checking deployment status on ${VPS_HOST}..."
+    ssh ${DEPLOY_USER}@${VPS_HOST} << EOF
+        cd ${DEPLOY_PATH}
+        docker compose ps
+        docker compose logs --tail=20
+EOF
+}
+
+# View logs
+view_logs() {
+    print_info "Viewing logs from ${VPS_HOST}..."
+    ssh ${DEPLOY_USER}@${VPS_HOST} "cd ${DEPLOY_PATH} && docker compose logs -f ${1:-backend}"
+}
+
+# Restart services
+restart_services() {
+    print_info "Restarting services on ${VPS_HOST}..."
+    ssh ${DEPLOY_USER}@${VPS_HOST} "cd ${DEPLOY_PATH} && docker compose restart"
+    print_success "Services restarted"
+}
+
+# Stop services
+stop_services() {
+    print_warning "Stopping services on ${VPS_HOST}..."
+    ssh ${DEPLOY_USER}@${VPS_HOST} "cd ${DEPLOY_PATH} && docker compose down"
+    print_success "Services stopped"
+}
+
+# Backup database
+backup_database() {
+    print_info "Creating database backup on ${VPS_HOST}..."
+    BACKUP_NAME="bercha_backup_$(date +%Y%m%d_%H%M%S)"
+    ssh ${DEPLOY_USER}@${VPS_HOST} << EOF
+        cd ${DEPLOY_PATH}
+        mkdir -p backups
+        docker compose exec -T mysql mysqldump -u root -p\${MYSQL_ROOT_PASSWORD} ${MYSQL_DATABASE} | gzip > backups/${BACKUP_NAME}.sql.gz
+        echo "Backup saved to: backups/${BACKUP_NAME}.sql.gz"
+EOF
+    print_success "Database backup completed"
+}
+
+# Main menu
+show_menu() {
+    echo ""
+    echo -e "${GREEN}╔════════════════════════════════════════╗${NC}"
+    echo -e "${GREEN}║   Bercha Backend Deployment Tool      ║${NC}"
+    echo -e "${GREEN}╚════════════════════════════════════════╝${NC}"
+    echo ""
+    echo "1) Deploy to VPS"
+    echo "2) Check Status"
+    echo "3) View Logs"
+    echo "4) Restart Services"
+    echo "5) Stop Services"
+    echo "6) Backup Database"
+    echo "7) Build Locally"
+    echo "8) Exit"
+    echo ""
+    read -p "Select an option: " choice
+    
+    case $choice in
+        1)
+            check_env_file
+            deploy_to_vps
+            ;;
+        2)
+            check_status
+            ;;
+        3)
+            read -p "Service name (default: backend): " service
+            view_logs "$service"
+            ;;
+        4)
+            restart_services
+            ;;
+        5)
+            read -p "Are you sure? (yes/no): " confirm
+            if [ "$confirm" == "yes" ]; then
+                stop_services
+            fi
+            ;;
+        6)
+            backup_database
+            ;;
+        7)
+            check_env_file
+            build_local
+            ;;
+        8)
+            print_info "Goodbye!"
+            exit 0
+            ;;
+        *)
+            print_error "Invalid option"
+            ;;
+    esac
+    
+    show_menu
+}
+
+# Check if running with arguments
+if [ $# -eq 0 ]; then
+    show_menu
+else
+    case $1 in
+        deploy)
+            check_env_file
+            deploy_to_vps
+            ;;
+        status)
+            check_status
+            ;;
+        logs)
+            view_logs "$2"
+            ;;
+        restart)
+            restart_services
+            ;;
+        stop)
+            stop_services
+            ;;
+        backup)
+            backup_database
+            ;;
+        build)
+            check_env_file
+            build_local
+            ;;
+        *)
+            print_error "Unknown command: $1"
+            echo "Usage: $0 [deploy|status|logs|restart|stop|backup|build]"
+            exit 1
+            ;;
+    esac
+fi
