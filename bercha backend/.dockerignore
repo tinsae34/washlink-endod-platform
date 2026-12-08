@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+uploads/*
+!uploads/.gitkeep
+*.tar.gz
+*.zip
+*.ps1
+deploy.sh
+.git
+.gitignore
+README.md
+DEPLOYMENT.md
+DOCKER_CICD_SETUP.md

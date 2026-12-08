@@ -1,0 +1,1 @@
+msaqa-shop-stock

@@ -1,0 +1,88 @@
+name: Deploy Bercha Backend to Yegara VPS
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "bercha backend/**"
+      - ".github/workflows/deploy-bercha-backend.yml"
+  workflow_dispatch:
+
+jobs:
+  build-check:
+    name: Validate & Build Docker Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install & syntax check
+        working-directory: "bercha backend"
+        run: |
+          npm ci --omit=dev
+          node -c index.js
+          node -c telegramBot.js
+
+      - name: Verify Docker build
+        working-directory: "bercha backend"
+        run: docker build -t bercha-backend:ci-check .
+
+  deploy:
+    name: Deploy to Yegara Host VPS
+    needs: build-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Sync bercha backend to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_APP_DIR: /opt/bercha-backend
+        run: |
+          ssh -o StrictHostKeyChecking=no -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" "mkdir -p $VPS_APP_DIR/uploads"
+          rsync -az --delete \
+            --exclude ".env" \
+            --exclude ".env.*" \
+            --exclude "uploads/" \
+            --exclude "node_modules/" \
+            --exclude "*.tar.gz" \
+            --exclude "*.zip" \
+            -e "ssh -o StrictHostKeyChecking=no -p $VPS_PORT" \
+            "bercha backend/" "$VPS_USER@$VPS_HOST:$VPS_APP_DIR/"
+
+      - name: Rebuild and restart containers on VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+          VPS_APP_DIR: /opt/bercha-backend
+        run: |
+          ssh -o StrictHostKeyChecking=no -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" << 'EOF'
+            set -e
+            cd /opt/bercha-backend
+            if [ ! -f .env ]; then
+              echo "❌ Missing /opt/bercha-backend/.env on VPS!"
+              exit 1
+            fi
+            docker compose up -d --build --remove-orphans
+            docker image prune -f
+            docker compose ps
+          EOF

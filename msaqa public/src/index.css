@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: black;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-black hover:bg-gray-50 text-orange-500 font-semibold py-3 px-6 rounded-lg border border-orange-200 transition-colors duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-orange-500/30 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-colors duration-200 bg-black text-white;
+  }
+
+  .card {
+    @apply bg-black rounded-xl border border-orange-500/30 p-4 shadow-lg shadow-orange-500/20;
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center py-2 px-3 text-gray-500 hover:text-orange-500 transition-colors duration-200;
+  }
+
+  .bottom-nav-item.active {
+    @apply text-orange-500;
+  }
+}

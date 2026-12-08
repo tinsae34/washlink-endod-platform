@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesaqa Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #FF6B00;
+            margin-bottom: 30px;
+        }
+        .icon-preview {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .icon-item {
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #FF6B00;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #e55f00;
+        }
+        .instructions {
+            background: #fff5ed;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #FF6B00;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #FF6B00;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Mesaqa Icon Generator</h1>
+        <p>Generate app icons with an orange "M" on white background</p>
+
+        <div class="icon-preview">
+            <div class="icon-item">
+                <h3>App Icon (1024x1024)</h3>
+                <canvas id="iconCanvas" width="1024" height="1024"></canvas>
+                <br>
+                <button onclick="downloadIcon()">Download icon.png</button>
+            </div>
+            <div class="icon-item">
+                <h3>Favicon (48x48)</h3>
+                <canvas id="faviconCanvas" width="48" height="48"></canvas>
+                <br>
+                <button onclick="downloadFavicon()">Download favicon.png</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Instructions</h3>
+            <ol>
+                <li>Click <strong>"Download icon.png"</strong> to save the app icon</li>
+                <li>Click <strong>"Download favicon.png"</strong> to save the favicon</li>
+                <li>Replace the files in <code>assets/images/</code>:
+                    <ul>
+                        <li><code>icon.png</code> - Main app icon</li>
+                        <li><code>favicon.png</code> - Web favicon</li>
+                    </ul>
+                </li>
+                <li>Restart your Expo development server</li>
+                <li>The new icons will appear in your app!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Draw App Icon (1024x1024)
+        function drawIcon() {
+            const canvas = document.getElementById('iconCanvas');
+            const ctx = canvas.getContext('2d');
+            const size = 1024;
+
+            // White background
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, size, size);
+
+            // Orange M
+            ctx.fillStyle = '#FF6B00';
+            ctx.font = 'bold 700px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('M', size / 2, size / 2 + 20);
+
+            // Add subtle shadow for depth
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.1)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 5;
+        }
+
+        // Draw Favicon (48x48)
+        function drawFavicon() {
+            const canvas = document.getElementById('faviconCanvas');
+            const ctx = canvas.getContext('2d');
+            const size = 48;
+
+            // White background
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, size, size);
+
+            // Orange M
+            ctx.fillStyle = '#FF6B00';
+            ctx.font = 'bold 36px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('M', size / 2, size / 2 + 1);
+        }
+
+        // Download icon
+        function downloadIcon() {
+            const canvas = document.getElementById('iconCanvas');
+            const link = document.createElement('a');
+            link.download = 'icon.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Download favicon
+        function downloadFavicon() {
+            const canvas = document.getElementById('faviconCanvas');
+            const link = document.createElement('a');
+            link.download = 'favicon.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Generate icons on page load
+        window.onload = function() {
+            drawIcon();
+            drawFavicon();
+        };
+    </script>
+</body>
+</html>

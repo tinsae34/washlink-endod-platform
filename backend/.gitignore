@@ -1,3 +1,62 @@
+# Node modules
 node_modules/
+
+# Environment files - NEVER COMMIT THESE!
 .env
+.env.local
+.env.*.local
+*.env
+!.env.example
+!.env.production
+
+# Uploads and user data
 uploads/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Docker volumes (if mounted locally)
+mongodb_data/
+redis_data/
+
+# Backups
+backups/
+*.gz
+*.zip
+
+# SSL certificates (if stored locally)
+ssl/
+*.pem
+*.key
+*.crt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,13 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Khat Leaf behind text -->
+  <g transform="translate(512, 200) scale(2.5)">
+    <path d="M0 0 C-20 40 -15 80 0 120 C15 80 20 40 0 0" fill="#34d399" opacity="0.6"/>
+    <path d="M0 20 C-15 50 -10 90 0 120" stroke="#065f46" stroke-width="2" fill="none"/>
+  </g>
+  <!-- BA Text -->
+  <text x="512" y="620" font-family="Arial Black, sans-serif" font-size="380" font-weight="900" fill="white" text-anchor="middle">BA</text>
+  <!-- Small leaf accent -->
+  <g transform="translate(750, 350) rotate(30) scale(1.2)">
+    <path d="M0 0 C-10 20 -8 40 0 60 C8 40 10 20 0 0" fill="#6ee7b7"/>
+  </g>
+</svg>
