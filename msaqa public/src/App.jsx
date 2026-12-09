@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import Layout from './components/Layout';
+import ToastContainer from './components/ToastContainer';
 import Auth from './pages/Auth';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
@@ -67,7 +68,7 @@ function AppContent() {
   return (
     <Router>
       <div className="App">
-        <ErrorDisplay />
+        <ToastContainer />
         <LoadingSpinner />
 
         <Routes>

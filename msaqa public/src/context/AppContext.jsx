@@ -15,6 +15,7 @@ const initialState = {
   paymentMethods: [],
   loading: false,
   error: null,
+  toasts: [],
 };
 
 function appReducer(state, action) {
@@ -28,9 +29,9 @@ function appReducer(state, action) {
     case 'SET_USER':
       return { ...state, user: action.payload, isAuthenticated: !!action.payload };
     case 'SET_TELEGRAM_USER':
-      return { 
-        ...state, 
-        telegramUser: action.payload, 
+      return {
+        ...state,
+        telegramUser: action.payload,
         isFromTelegram: !!action.payload,
         // Auto-authenticate Telegram users
         user: action.payload ? {
@@ -82,6 +83,18 @@ function appReducer(state, action) {
       };
     case 'CLEAR_CART':
       return { ...state, cart: [] };
+    case 'ADD_TOAST':
+      return {
+        ...state,
+        toasts: [...state.toasts, action.payload]
+      };
+    case 'REMOVE_TOAST':
+      return {
+        ...state,
+        toasts: state.toasts.filter(toast => toast.id !== action.payload)
+      };
+    case 'CLEAR_TOASTS':
+      return { ...state, toasts: [] };
     default:
       return state;
   }
@@ -101,7 +114,7 @@ export function AppProvider({ children }) {
       if (telegramUser) {
         console.log('✅ Telegram user detected:', telegramUser);
         dispatch({ type: 'SET_TELEGRAM_USER', payload: telegramUser });
-        
+
         // Optionally register/sync with backend
         syncTelegramUserWithBackend(telegramUser);
       }
@@ -145,16 +158,16 @@ export function AppProvider({ children }) {
       };
 
       const response = await userAPI.register(userData);
-      
+
       // Set the returned user object (with MongoDB _id) as current user
       if (response.data) {
         dispatch({ type: 'SET_USER', payload: response.data });
         console.log('✅ Telegram user registered/updated and set as current user:', response.data);
       }
-      
+
     } catch (error) {
       console.error('❌ Failed to sync Telegram user:', error);
-      
+
       // Try to get existing user by Telegram ID as fallback
       try {
         const existingUser = await userAPI.getTelegramUser(telegramUser.id);

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Star, Plus, Filter } from 'lucide-react';
+import { Search, Star, Plus, SlidersHorizontal, ChefHat, Heart, Clock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { categoryAPI, menuAPI, getImageUrl } from '../services/api';
 
@@ -73,29 +73,32 @@ const Menu = () => {
     <div className="p-4 space-y-6">
       {/* Search Bar */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500" size={20} />
+        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-orange-500" size={20} />
         <input
           type="text"
-          placeholder="Search for food..."
+          placeholder="Search for delicious food..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="input-field pl-12"
+          className="w-full pl-12 pr-4 py-4 bg-slate-800/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 backdrop-blur-xl transition-all"
         />
       </div>
 
       {/* Category Filter */}
       <div>
-        <div className="flex items-center mb-3">
-          <Filter size={20} className="text-orange-600 mr-2" />
-          <h3 className="text-lg font-semibold text-orange-800">Categories</h3>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center space-x-2">
+            <SlidersHorizontal className="text-orange-500" size={20} />
+            <h3 className="text-lg font-bold text-white">Categories</h3>
+          </div>
+          <span className="text-sm text-slate-400">{filteredMenu.length} items</span>
         </div>
 
-        <div className="flex space-x-3 overflow-x-auto pb-2">
+        <div className="flex space-x-3 overflow-x-auto pb-2 scrollbar-hide">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-4 py-2 rounded-full font-medium text-sm whitespace-nowrap transition-colors ${selectedCategory === 'all'
-              ? 'bg-orange-500 text-white'
-              : 'bg-gray-100 text-white hover:bg-orange-500'
+            className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all ${selectedCategory === 'all'
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/50'
+                : 'bg-slate-800/50 text-slate-300 hover:bg-slate-800 border border-slate-700/50'
               }`}
           >
             All Items
@@ -105,9 +108,9 @@ const Menu = () => {
             <button
               key={category._id}
               onClick={() => setSelectedCategory(category._id)}
-              className={`px-4 py-2 rounded-full font-medium text-sm whitespace-nowrap transition-colors ${selectedCategory === category._id
-                ? 'bg-orange-500 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all ${selectedCategory === category._id
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/50'
+                  : 'bg-slate-800/50 text-slate-300 hover:bg-slate-800 border border-slate-700/50'
                 }`}
             >
               {category.name}
@@ -118,77 +121,92 @@ const Menu = () => {
 
       {/* Menu Items Grid */}
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-white">
-            {selectedCategory === 'all' ? 'All Items' : categories.find(c => c._id === selectedCategory)?.name}
-            <span className="text-orange-200 ml-2">({filteredMenu.length})</span>
-          </h3>
-        </div>
-
         {filteredMenu.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredMenu.map((item) => (
-              <div key={item._id} className="card hover:shadow-lg transition-shadow">
-                <div className="space-y-3">
-                  {/* Image */}
-                  <div className="w-full h-48 bg-gray-200 rounded-lg overflow-hidden">
-                    {item.image ? (
-                      <img
-                        src={getImageUrl(item.image)}
-                        alt={item.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400 text-4xl">
-                        🍽️
-                      </div>
-                    )}
+              <div
+                key={item._id}
+                className="backdrop-blur-xl bg-slate-800/50 border border-slate-700/50 rounded-2xl overflow-hidden hover:bg-slate-800/80 hover:border-orange-500/50 transition-all duration-200 hover:shadow-xl hover:shadow-orange-500/10 group"
+              >
+                {/* Image */}
+                <div className="relative w-full h-48 bg-gradient-to-br from-slate-700 to-slate-800 overflow-hidden">
+                  {item.image ? (
+                    <img
+                      src={getImageUrl(item.image)}
+                      alt={item.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <ChefHat className="text-slate-600" size={48} />
+                    </div>
+                  )}
+
+                  {/* Favorite Button */}
+                  <button className="absolute top-3 right-3 w-9 h-9 bg-black/50 backdrop-blur-xl rounded-full flex items-center justify-center hover:bg-black/70 transition-all group/fav">
+                    <Heart className="text-white group-hover/fav:text-red-500 group-hover/fav:fill-red-500 transition-all" size={18} />
+                  </button>
+
+                  {/* Category Badge */}
+                  {item.category && (
+                    <div className="absolute bottom-3 left-3">
+                      <span className="inline-flex items-center space-x-1 bg-black/50 backdrop-blur-xl text-white text-xs px-3 py-1.5 rounded-full font-medium">
+                        <ChefHat size={12} />
+                        <span>{item.category.name}</span>
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="p-4 space-y-3">
+                  <div className="flex items-start justify-between">
+                    <h4 className="font-bold text-white text-lg group-hover:text-orange-400 transition-colors">
+                      {item.name}
+                    </h4>
+                    <div className="flex items-center space-x-1 bg-slate-700/50 px-2 py-1 rounded-lg">
+                      <Star size={14} className="text-yellow-400 fill-yellow-400" />
+                      <span className="text-sm font-semibold text-white">4.5</span>
+                    </div>
                   </div>
 
-                  {/* Content */}
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between">
-                      <h4 className="font-semibold text-white text-lg">{item.name}</h4>
-                      <div className="flex items-center text-sm text-orange-200">
-                        <Star size={14} className="text-yellow-400 mr-1" />
-                        <span>4.5</span>
-                      </div>
+                  <p className="text-slate-400 text-sm line-clamp-2">{item.description}</p>
+
+                  <div className="flex items-center space-x-2 text-xs text-slate-400">
+                    <Clock size={14} />
+                    <span>20-30 mins</span>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2">
+                    <div>
+                      <span className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
+                        {item.price.toFixed(2)}
+                      </span>
+                      <span className="text-slate-400 text-sm ml-1">ETB</span>
                     </div>
 
-                    <p className="text-orange-200 text-sm line-clamp-2">{item.description}</p>
-
-                    {item.category && (
-                      <span className="inline-block bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full">
-                        {item.category.name}
-                      </span>
-                    )}
-
-                    <div className="flex items-center justify-between pt-2">
-                      <span className="text-2xl font-bold text-orange-500">
-                        ETB {item.price.toFixed(2)}
-                      </span>
-
-                      <button
-                        onClick={() => handleAddToCart(item)}
-                        className="btn-primary flex items-center space-x-2 px-4 py-2"
-                      >
-                        <Plus size={16} />
-                        <span>Add</span>
-                      </button>
-                    </div>
+                    <button
+                      onClick={() => handleAddToCart(item)}
+                      className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105 shadow-lg hover:shadow-orange-500/50 flex items-center space-x-2"
+                    >
+                      <Plus size={18} strokeWidth={2.5} />
+                      <span>Add</span>
+                    </button>
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <div className="text-6xl mb-4">🍽️</div>
-            <h3 className="text-xl font-semibold text-white mb-2">No items found</h3>
-            <p className="text-orange-200">
+          <div className="text-center py-16">
+            <div className="w-24 h-24 bg-slate-800/50 rounded-3xl flex items-center justify-center mx-auto mb-6">
+              <ChefHat className="text-slate-600" size={48} />
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-2">No items found</h3>
+            <p className="text-slate-400 max-w-sm mx-auto">
               {searchTerm
-                ? `No items match "${searchTerm}"`
-                : 'No items available in this category'
+                ? `We couldn't find any dishes matching "${searchTerm}". Try another search!`
+                : 'No items available in this category at the moment.'
               }
             </p>
           </div>
