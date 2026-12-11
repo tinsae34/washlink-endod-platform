@@ -63,14 +63,14 @@ const Cart = () => {
   }
 
   return (
-    <div className="p-4 space-y-6 pb-32">
+    <div className="p-4 space-y-6 pb-32 bg-[#1a1a1a] min-h-screen">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold text-mesaqa-brown">Your Cart</h2>
-          <p className="text-xl text-mesaqa-brown/70">የእርስዎ ጋሪ</p>
+          <h2 className="text-3xl font-bold text-white">Your Cart</h2>
+          <p className="text-xl text-gray-400">የእርስዎ ጋሪ</p>
         </div>
-        <div className="bg-mesaqa-orange text-white px-4 py-2 rounded-xl font-bold text-sm">
+        <div className="bg-mesaqa-orange text-white px-4 py-2 rounded-xl font-bold text-sm shadow-lg shadow-mesaqa-orange/50">
           {getTotalItems()} item{getTotalItems() !== 1 ? 's' : ''}
         </div>
       </div>
@@ -108,7 +108,7 @@ const Cart = () => {
                       <p className="text-sm text-mesaqa-brown/60">{item.nameEn}</p>
                     )}
                   </div>
-                  
+
                   {/* Remove Button */}
                   <button
                     onClick={() => removeItem(item._id)}
@@ -195,7 +195,7 @@ const Cart = () => {
       </div>
 
       {/* Action Buttons - Fixed at Bottom */}
-      <div className="fixed bottom-20 left-0 right-0 p-4 bg-mesaqa-cream border-t-2 border-mesaqa-orange/20">
+      <div className="fixed bottom-20 left-0 right-0 p-4 bg-zinc-900 border-t-2 border-mesaqa-orange/20">
         <div className="max-w-lg mx-auto space-y-3">
           <Button
             onClick={handleCheckout}
@@ -209,7 +209,7 @@ const Cart = () => {
 
           <button
             onClick={() => navigate('/menu')}
-            className="w-full py-3 bg-white hover:bg-mesaqa-cream text-mesaqa-orange font-bold rounded-xl transition-all border-2 border-mesaqa-orange/30 hover:border-mesaqa-orange"
+            className="w-full py-3 bg-zinc-800 hover:bg-zinc-700 text-mesaqa-orange font-bold rounded-xl transition-all border-2 border-mesaqa-orange/30 hover:border-mesaqa-orange"
           >
             Continue Shopping / መግዛት ይቀጥሉ
           </button>

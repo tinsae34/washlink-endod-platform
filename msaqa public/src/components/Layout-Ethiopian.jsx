@@ -23,21 +23,21 @@ const Layout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-mesaqa-cream flex flex-col relative overflow-hidden">
+    <div className="min-h-screen bg-[#1a1a1a] flex flex-col relative overflow-hidden">
       {/* Decorative circular patterns (like in flyer) */}
       <div className="fixed top-0 right-0 w-64 h-64 opacity-5 pointer-events-none">
         <div className="absolute inset-0 border-4 border-mesaqa-orange rounded-full"></div>
         <div className="absolute inset-4 border-2 border-mesaqa-orange rounded-full"></div>
         <div className="absolute inset-8 border border-mesaqa-orange rounded-full"></div>
       </div>
-      
+
       <div className="fixed bottom-0 left-0 w-48 h-48 opacity-5 pointer-events-none">
         <div className="absolute inset-0 border-4 border-mesaqa-orange rounded-full"></div>
         <div className="absolute inset-4 border-2 border-mesaqa-orange rounded-full"></div>
       </div>
 
       {/* Traditional Ethiopian Header */}
-      <header className="bg-white shadow-md border-b-4 border-mesaqa-orange sticky top-0 z-50">
+      <header className="bg-zinc-900 shadow-md border-b-4 border-mesaqa-orange sticky top-0 z-50">
         <div className="max-w-lg mx-auto px-4 py-4">
           <div className="flex items-center justify-center">
             {/* Traditional Logo with Circular Pattern */}
@@ -45,20 +45,20 @@ const Layout = () => {
               {/* Decorative circles (like Ethiopian designs) */}
               <div className="absolute -inset-4 border-2 border-mesaqa-orange/20 rounded-full"></div>
               <div className="absolute -inset-2 border border-mesaqa-orange/30 rounded-full"></div>
-              
+
               {/* Logo Container */}
-              <div className="relative flex items-center space-x-3 bg-white px-6 py-2">
+              <div className="relative flex items-center space-x-3 bg-zinc-900 px-6 py-2">
                 {/* Icon in square border */}
-                <div className="w-10 h-10 border-2 border-mesaqa-orange rounded-lg flex items-center justify-center bg-mesaqa-orange/5">
+                <div className="w-10 h-10 border-2 border-mesaqa-orange rounded-lg flex items-center justify-center bg-mesaqa-orange/10">
                   <UtensilsCrossed className="text-mesaqa-orange" size={20} strokeWidth={2.5} />
                 </div>
-                
+
                 {/* Text */}
                 <div className="text-center">
                   <h1 className="text-3xl font-bold text-mesaqa-orange tracking-wide">
                     መሳቃ
                   </h1>
-                  <p className="text-xs text-mesaqa-brown tracking-widest font-semibold">
+                  <p className="text-xs text-gray-400 tracking-widest font-semibold">
                     MESAQA
                   </p>
                 </div>
@@ -74,7 +74,7 @@ const Layout = () => {
       </main>
 
       {/* Traditional Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t-4 border-mesaqa-orange shadow-2xl z-50">
+      <nav className="fixed bottom-0 left-0 right-0 bg-zinc-900 border-t-4 border-mesaqa-orange shadow-2xl z-50">
         <div className="max-w-lg mx-auto px-2 py-3">
           <div className="flex justify-around items-center">
             {navItems.map((item) => {
@@ -85,16 +85,15 @@ const Layout = () => {
                 <button
                   key={item.path}
                   onClick={() => handleNavigation(item.path)}
-                  className={`relative flex flex-col items-center space-y-1.5 px-3 py-2 rounded-xl transition-all duration-200 ${
-                    isActive
-                      ? 'bg-mesaqa-orange text-white scale-105 shadow-lg'
-                      : 'text-mesaqa-brown hover:text-mesaqa-orange hover:bg-mesaqa-cream/50'
-                  }`}
+                  className={`relative flex flex-col items-center space-y-1.5 px-3 py-2 rounded-xl transition-all duration-200 ${isActive
+                    ? 'bg-mesaqa-orange text-white scale-105 shadow-lg shadow-mesaqa-orange/50'
+                    : 'text-gray-400 hover:text-mesaqa-orange hover:bg-zinc-800'
+                    }`}
                 >
                   <div className="relative">
                     <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
                     {item.badge > 0 && (
-                      <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold shadow-lg border-2 border-white">
+                      <span className="absolute -top-2 -right-2 bg-mesaqa-orange text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold shadow-lg border-2 border-zinc-900">
                         {item.badge}
                       </span>
                     )}

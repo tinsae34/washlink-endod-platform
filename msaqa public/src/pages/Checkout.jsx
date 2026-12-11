@@ -99,15 +99,15 @@ const Checkout = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="p-4 min-h-screen flex items-center justify-center">
+      <div className="p-4 min-h-screen flex items-center justify-center bg-[#1a1a1a]">
         <div className="text-center">
-          <div className="w-24 h-24 bg-mesaqa-cream rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-mesaqa-orange/20">
+          <div className="w-24 h-24 bg-zinc-900 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-mesaqa-orange/20">
             <AlertCircle className="text-mesaqa-orange" size={48} />
           </div>
-          <h2 className="text-2xl font-bold text-mesaqa-brown mb-2">
+          <h2 className="text-2xl font-bold text-white mb-2">
             Cart is Empty / ጋሪው ባዶ ነው
           </h2>
-          <p className="text-mesaqa-brown/60 mb-6">
+          <p className="text-gray-400 mb-6">
             Add items to cart before checkout
           </p>
           <Button
@@ -122,13 +122,13 @@ const Checkout = () => {
   }
 
   return (
-    <div className="p-4 space-y-6 pb-24">
+    <div className="p-4 space-y-6 pb-24 bg-[#1a1a1a] min-h-screen">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-mesaqa-brown mb-1">
+        <h1 className="text-3xl font-bold text-white mb-1">
           Checkout / ክፍያ
         </h1>
-        <p className="text-mesaqa-brown/60">
+        <p className="text-gray-400">
           Complete your order / ትዕዛዝዎን ያጠናቅቁ
         </p>
       </div>
@@ -137,7 +137,7 @@ const Checkout = () => {
       <div className="card">
         <div className="flex items-center space-x-2 mb-4">
           <User className="text-mesaqa-orange" size={20} />
-          <h3 className="text-lg font-bold text-mesaqa-brown">
+          <h3 className="text-lg font-bold text-white">
             Customer Info / የደንበኛ መረጃ
           </h3>
         </div>
@@ -145,7 +145,7 @@ const Checkout = () => {
         <div className="space-y-4">
           {/* Name */}
           <div>
-            <label className="block text-sm font-semibold text-mesaqa-brown mb-2">
+            <label className="block text-sm font-semibold text-white mb-2">
               Full Name / ሙሉ ስም *
             </label>
             <input
@@ -261,8 +261,8 @@ const Checkout = () => {
           <button
             onClick={() => setPaymentMethod('cash')}
             className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${paymentMethod === 'cash'
-                ? 'border-mesaqa-orange bg-mesaqa-orange/5'
-                : 'border-mesaqa-orange/20 hover:border-mesaqa-orange/50'
+              ? 'border-mesaqa-orange bg-mesaqa-orange/5'
+              : 'border-mesaqa-orange/20 hover:border-mesaqa-orange/50'
               }`}
           >
             <div className="flex items-center space-x-3">
@@ -282,8 +282,8 @@ const Checkout = () => {
           <button
             onClick={() => setPaymentMethod('mobile')}
             className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${paymentMethod === 'mobile'
-                ? 'border-mesaqa-orange bg-mesaqa-orange/5'
-                : 'border-mesaqa-orange/20 hover:border-mesaqa-orange/50'
+              ? 'border-mesaqa-orange bg-mesaqa-orange/5'
+              : 'border-mesaqa-orange/20 hover:border-mesaqa-orange/50'
               }`}
           >
             <div className="flex items-center space-x-3">
@@ -303,8 +303,8 @@ const Checkout = () => {
           <button
             onClick={() => setPaymentMethod('bank')}
             className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${paymentMethod === 'bank'
-                ? 'border-mesaqa-orange bg-mesaqa-orange/5'
-                : 'border-mesaqa-orange/20 hover:border-mesaqa-orange/50'
+              ? 'border-mesaqa-orange bg-mesaqa-orange/5'
+              : 'border-mesaqa-orange/20 hover:border-mesaqa-orange/50'
               }`}
           >
             <div className="flex items-center space-x-3">

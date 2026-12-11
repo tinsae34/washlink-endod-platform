@@ -86,13 +86,13 @@ const Menu = () => {
   };
 
   return (
-    <div className="p-4 space-y-6 pb-24">
+    <div className="p-4 space-y-6 pb-24 bg-[#1a1a1a] min-h-screen">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-mesaqa-brown mb-1">
+        <h1 className="text-3xl font-bold text-white mb-1">
           ምናሌ / Menu
         </h1>
-        <p className="text-mesaqa-brown/60">
+        <p className="text-gray-400">
           Authentic Ethiopian cuisine / ትክክለኛ የኢትዮጵያ ምግብ
         </p>
       </div>
@@ -105,7 +105,7 @@ const Menu = () => {
           placeholder="Search for dishes... / ምግብ ፈልግ..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 pr-4 py-4 bg-white border-2 border-mesaqa-orange/20 rounded-2xl text-mesaqa-brown placeholder-mesaqa-brown/40 focus:outline-none focus:ring-2 focus:ring-mesaqa-orange/50 focus:border-mesaqa-orange transition-all"
+          className="w-full pl-12 pr-4 py-4 bg-zinc-900 border-2 border-mesaqa-orange/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mesaqa-orange/50 focus:border-mesaqa-orange transition-all"
         />
       </div>
 
@@ -125,8 +125,8 @@ const Menu = () => {
           <button
             onClick={() => setSelectedCategory('all')}
             className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all border-2 ${selectedCategory === 'all'
-                ? 'bg-mesaqa-orange text-white border-mesaqa-dark-orange shadow-lg'
-                : 'bg-white text-mesaqa-brown border-mesaqa-orange/20 hover:border-mesaqa-orange'
+              ? 'bg-mesaqa-orange text-white border-mesaqa-dark-orange shadow-lg'
+              : 'bg-white text-mesaqa-brown border-mesaqa-orange/20 hover:border-mesaqa-orange'
               }`}
           >
             All Items / ሁሉም
@@ -137,8 +137,8 @@ const Menu = () => {
               key={category._id}
               onClick={() => setSelectedCategory(category._id)}
               className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all border-2 flex items-center space-x-2 ${selectedCategory === category._id
-                  ? 'bg-mesaqa-orange text-white border-mesaqa-dark-orange shadow-lg'
-                  : 'bg-white text-mesaqa-brown border-mesaqa-orange/20 hover:border-mesaqa-orange'
+                ? 'bg-mesaqa-orange text-white border-mesaqa-dark-orange shadow-lg'
+                : 'bg-white text-mesaqa-brown border-mesaqa-orange/20 hover:border-mesaqa-orange'
                 }`}
             >
               {getCategoryIcon(category._id)}
