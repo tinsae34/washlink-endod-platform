@@ -155,11 +155,11 @@ const Menu = () => {
             {filteredMenu.map((item) => (
               <div
                 key={item._id}
-                className="card group cursor-pointer hover:shadow-ethiopian-lg transition-all"
+                className="bg-mesaqa-orange border-2 border-mesaqa-dark-orange rounded-2xl p-4 hover:shadow-xl hover:shadow-mesaqa-orange/50 transition-all duration-200 shadow-md group cursor-pointer"
               >
                 {/* Image - Circular Ethiopian Style */}
                 <div className="relative mb-4">
-                  <div className="food-circle w-32 h-32 mx-auto bg-mesaqa-cream group-hover:scale-105 transition-transform">
+                  <div className="food-circle w-32 h-32 mx-auto bg-white group-hover:scale-105 transition-transform border-white">
                     {item.image ? (
                       <img
                         src={getImageUrl(item.image)}
@@ -167,21 +167,21 @@ const Menu = () => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-mesaqa-orange/10">
+                      <div className="w-full h-full flex items-center justify-center bg-mesaqa-orange/20">
                         <UtensilsCrossed className="text-mesaqa-orange" size={48} />
                       </div>
                     )}
                   </div>
 
                   {/* Favorite Button */}
-                  <button className="absolute top-0 right-8 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-mesaqa-cream transition-all shadow-md border-2 border-mesaqa-orange/20 group/fav">
+                  <button className="absolute top-0 right-8 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 transition-all shadow-md group/fav">
                     <Heart className="text-mesaqa-orange group-hover/fav:fill-mesaqa-orange transition-all" size={18} />
                   </button>
 
                   {/* Category Badge */}
                   {item.category && (
                     <div className="absolute top-0 left-8">
-                      <span className="inline-flex items-center space-x-1 bg-mesaqa-orange text-white text-xs px-3 py-1.5 rounded-full font-medium shadow-md">
+                      <span className="inline-flex items-center space-x-1 bg-white text-mesaqa-orange text-xs px-3 py-1.5 rounded-full font-medium shadow-md">
                         {getCategoryIcon(item.category._id)}
                         <span>{item.category.nameAm || item.category.name}</span>
                       </span>
@@ -192,40 +192,40 @@ const Menu = () => {
                 {/* Content */}
                 <div className="space-y-3 text-center">
                   <div>
-                    <h4 className="font-bold text-mesaqa-brown text-xl mb-1 group-hover:text-mesaqa-orange transition-colors">
+                    <h4 className="font-bold text-white text-xl mb-1 group-hover:text-black transition-colors">
                       {item.name}
                     </h4>
                     {item.nameEn && (
-                      <p className="text-sm text-mesaqa-brown/60">{item.nameEn}</p>
+                      <p className="text-sm text-white/80">{item.nameEn}</p>
                     )}
                   </div>
 
-                  <p className="text-mesaqa-brown/70 text-sm line-clamp-2 px-2">
+                  <p className="text-white/80 text-sm line-clamp-2 px-2">
                     {item.descriptionAm || item.description}
                   </p>
 
                   <div className="flex items-center justify-center space-x-2">
-                    <Clock size={14} className="text-mesaqa-orange" />
-                    <span className="text-xs text-mesaqa-brown/60">20-30 mins</span>
-                    <div className="flex items-center space-x-1 bg-mesaqa-cream px-2 py-1 rounded-lg border border-mesaqa-orange/20">
+                    <Clock size={14} className="text-white" />
+                    <span className="text-xs text-white/80">20-30 mins</span>
+                    <div className="flex items-center space-x-1 bg-white px-2 py-1 rounded-lg">
                       <Star size={14} className="text-mesaqa-orange fill-mesaqa-orange" />
-                      <span className="text-sm font-semibold text-mesaqa-brown">
+                      <span className="text-sm font-semibold text-mesaqa-orange">
                         {item.rating || 4.5}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t-2 border-mesaqa-orange/10">
+                  <div className="flex items-center justify-between pt-2 border-t-2 border-white/20">
                     <div>
-                      <span className="text-2xl font-bold text-mesaqa-orange">
+                      <span className="text-2xl font-bold text-white">
                         {item.price.toFixed(2)}
                       </span>
-                      <span className="text-mesaqa-brown/60 text-sm ml-1">ብር</span>
+                      <span className="text-white/80 text-sm ml-1">ብር</span>
                     </div>
 
                     <button
                       onClick={() => handleAddToCart(item)}
-                      className="bg-mesaqa-orange hover:bg-mesaqa-dark-orange text-white px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105 shadow-md border-2 border-mesaqa-dark-orange flex items-center space-x-2"
+                      className="bg-white hover:bg-gray-100 text-mesaqa-orange px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105 shadow-md flex items-center space-x-2"
                     >
                       <Plus size={18} strokeWidth={2.5} />
                       <span>Add / ጨምር</span>
