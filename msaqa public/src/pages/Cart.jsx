@@ -1,8 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
+import { Minus, Plus, Trash2, ShoppingBag, AlertCircle, UtensilsCrossed } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getImageUrl } from '../services/api';
+import Button from '../components/Button';
 
 const Cart = () => {
   const { cart, dispatch } = useApp();
@@ -37,28 +38,39 @@ const Cart = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="p-4">
-        <div className="text-center py-16">
-          <div className="text-6xl mb-4">🛒</div>
-          <h2 className="text-2xl font-semibold text-white mb-2">Your cart is empty</h2>
-          <p className="text-orange-200 mb-6">Add some delicious items to get started!</p>
-          <button
+      <div className="p-4 min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-24 h-24 bg-mesaqa-cream rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-mesaqa-orange/20">
+            <ShoppingBag className="text-mesaqa-orange" size={48} />
+          </div>
+          <h2 className="text-3xl font-bold text-mesaqa-brown mb-2">
+            Cart is Empty
+          </h2>
+          <p className="text-xl text-mesaqa-brown/60 mb-1">ጋሪው ባዶ ነው</p>
+          <p className="text-mesaqa-brown/60 mb-8">
+            Add some delicious Ethiopian dishes to get started!
+          </p>
+          <Button
             onClick={() => navigate('/menu')}
-            className="btn-primary"
+            variant="primary"
+            size="lg"
           >
-            Browse Menu
-          </button>
+            Browse Menu / ምግብ ይመልከቱ
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 space-y-6">
+    <div className="p-4 space-y-6 pb-32">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-white">Your Cart</h2>
-        <div className="text-sm text-orange-200">
+        <div>
+          <h2 className="text-3xl font-bold text-mesaqa-brown">Your Cart</h2>
+          <p className="text-xl text-mesaqa-brown/70">የእርስዎ ጋሪ</p>
+        </div>
+        <div className="bg-mesaqa-orange text-white px-4 py-2 rounded-xl font-bold text-sm">
           {getTotalItems()} item{getTotalItems() !== 1 ? 's' : ''}
         </div>
       </div>
@@ -66,61 +78,84 @@ const Cart = () => {
       {/* Cart Items */}
       <div className="space-y-4">
         {cart.map((item) => (
-          <div key={item._id} className="card">
+          <div key={item._id} className="card group">
             <div className="flex space-x-4">
-              {/* Image */}
-              <div className="w-20 h-20 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
-                {item.image ? (
-                  <img
-                    src={getImageUrl(item.image)}
-                    alt={item.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400">
-                    🍽️
-                  </div>
-                )}
+              {/* Image - Circular Ethiopian Style */}
+              <div className="flex-shrink-0">
+                <div className="food-circle w-20 h-20 bg-mesaqa-cream group-hover:scale-105 transition-transform">
+                  {item.image ? (
+                    <img
+                      src={getImageUrl(item.image)}
+                      alt={item.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-mesaqa-orange/10">
+                      <UtensilsCrossed className="text-mesaqa-orange" size={24} />
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Content */}
               <div className="flex-1 min-w-0">
-                <h4 className="font-semibold text-white">{item.name}</h4>
-                <p className="text-sm text-orange-200 line-clamp-1">{item.description}</p>
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h4 className="font-bold text-mesaqa-brown text-lg group-hover:text-mesaqa-orange transition-colors">
+                      {item.name}
+                    </h4>
+                    {item.nameEn && (
+                      <p className="text-sm text-mesaqa-brown/60">{item.nameEn}</p>
+                    )}
+                  </div>
+                  
+                  {/* Remove Button */}
+                  <button
+                    onClick={() => removeItem(item._id)}
+                    className="w-9 h-9 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition-all border-2 border-red-200"
+                    title="Remove / አስወግድ"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
 
-                <div className="flex items-center justify-between mt-3">
-                  <span className="text-lg font-bold text-orange-500">
-                    ${(item.price * item.quantity).toFixed(2)}
-                  </span>
+                <p className="text-sm text-mesaqa-brown/60 line-clamp-1 mb-3">
+                  {item.descriptionAm || item.description}
+                </p>
 
-                  <div className="flex items-center space-x-3">
-                    {/* Quantity Controls */}
-                    <div className="flex items-center space-x-2">
-                      <button
-                        onClick={() => updateQuantity(item._id, item.quantity - 1)}
-                        className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
-                      >
-                        <Minus size={16} />
-                      </button>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-2xl font-bold text-mesaqa-orange">
+                      {(item.price * item.quantity).toFixed(2)}
+                    </span>
+                    <span className="text-mesaqa-brown/60 text-sm ml-1">ብር</span>
+                  </div>
 
-                      <span className="w-8 text-center font-medium">{item.quantity}</span>
-
-                      <button
-                        onClick={() => updateQuantity(item._id, item.quantity + 1)}
-                        className="w-8 h-8 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-600 flex items-center justify-center transition-colors"
-                      >
-                        <Plus size={16} />
-                      </button>
-                    </div>
-
-                    {/* Remove Button */}
+                  {/* Quantity Controls */}
+                  <div className="flex items-center space-x-3 bg-mesaqa-cream rounded-xl p-1 border-2 border-mesaqa-orange/20">
                     <button
-                      onClick={() => removeItem(item._id)}
-                      className="w-8 h-8 rounded-full bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center transition-colors"
+                      onClick={() => updateQuantity(item._id, item.quantity - 1)}
+                      className="w-8 h-8 rounded-lg bg-white hover:bg-mesaqa-orange hover:text-white text-mesaqa-orange flex items-center justify-center transition-all font-bold border-2 border-mesaqa-orange/20"
                     >
-                      <Trash2 size={16} />
+                      <Minus size={16} />
+                    </button>
+
+                    <span className="w-10 text-center font-bold text-mesaqa-brown text-lg">
+                      {item.quantity}
+                    </span>
+
+                    <button
+                      onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                      className="w-8 h-8 rounded-lg bg-mesaqa-orange hover:bg-mesaqa-dark-orange text-white flex items-center justify-center transition-all font-bold"
+                    >
+                      <Plus size={16} />
                     </button>
                   </div>
+                </div>
+
+                {/* Price per unit */}
+                <div className="mt-2 text-xs text-mesaqa-brown/50">
+                  {item.price.toFixed(2)} ብር each / እያንዳንዱ
                 </div>
               </div>
             </div>
@@ -128,49 +163,69 @@ const Cart = () => {
         ))}
       </div>
 
-      {/* Order Summary */}
-      <div className="card bg-orange-50 border-orange-200">
-        <h3 className="text-lg font-semibold text-white mb-4">Order Summary</h3>
+      {/* Order Summary - Ethiopian Style */}
+      <div className="card border-2 border-mesaqa-orange bg-gradient-to-br from-mesaqa-cream to-white">
+        <h3 className="text-xl font-bold text-mesaqa-brown mb-4 flex items-center">
+          <ShoppingBag className="mr-2 text-mesaqa-orange" size={24} />
+          Order Summary / የትዕዛዝ ማጠቃለያ
+        </h3>
 
-        <div className="space-y-2">
-          <div className="flex justify-between text-orange-200">
-            <span>Subtotal ({getTotalItems()} items)</span>
-            <span>${getTotalPrice().toFixed(2)}</span>
+        <div className="space-y-3">
+          <div className="flex justify-between text-mesaqa-brown">
+            <span>Subtotal ({getTotalItems()} items) / ድምር</span>
+            <span className="font-semibold">{getTotalPrice().toFixed(2)} ብር</span>
           </div>
 
-          <div className="flex justify-between text-orange-200">
-            <span>Delivery Fee</span>
-            <span className="text-green-600">starting from 50 ETB</span>
+          <div className="flex justify-between text-mesaqa-brown">
+            <span>Delivery Fee / መላኪያ</span>
+            <span className="font-semibold text-mesaqa-orange">Starting from 50 ብር</span>
           </div>
 
-          <div className="border-t border-orange-200 pt-2 mt-2">
-            <div className="flex justify-between text-lg font-bold text-white">
-              <span>Total</span>
-              <span className="text-orange-500">${getTotalPrice().toFixed(2)}</span>
+          <div className="border-t-2 border-mesaqa-orange/30 pt-3 mt-3">
+            <div className="flex justify-between items-center">
+              <span className="text-lg font-bold text-mesaqa-brown">
+                Estimated Total / ግምታዊ ጠቅላላ
+              </span>
+              <span className="text-3xl font-bold text-mesaqa-orange">
+                {getTotalPrice().toFixed(2)} ብር
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="space-y-3">
-        <button
-          onClick={handleCheckout}
-          className="w-full btn-primary flex items-center justify-center space-x-2"
-        >
-          <ShoppingBag size={20} />
-          <span>Proceed to Checkout</span>
-        </button>
+      {/* Action Buttons - Fixed at Bottom */}
+      <div className="fixed bottom-20 left-0 right-0 p-4 bg-mesaqa-cream border-t-2 border-mesaqa-orange/20">
+        <div className="max-w-lg mx-auto space-y-3">
+          <Button
+            onClick={handleCheckout}
+            fullWidth
+            size="lg"
+            className="text-lg flex items-center justify-center space-x-2"
+          >
+            <ShoppingBag size={24} />
+            <span>Proceed to Checkout / ወደ ክፍያ ይቀጥሉ</span>
+          </Button>
 
-        <button
-          onClick={() => navigate('/menu')}
-          className="w-full btn-secondary"
-        >
-          Continue Shopping
-        </button>
+          <button
+            onClick={() => navigate('/menu')}
+            className="w-full py-3 bg-white hover:bg-mesaqa-cream text-mesaqa-orange font-bold rounded-xl transition-all border-2 border-mesaqa-orange/30 hover:border-mesaqa-orange"
+          >
+            Continue Shopping / መግዛት ይቀጥሉ
+          </button>
+        </div>
+      </div>
+
+      {/* Ethiopian Pattern Decoration */}
+      <div className="py-6">
+        <div className="border-t-2 border-mesaqa-orange/20 pt-6 text-center">
+          <p className="text-mesaqa-brown/60 text-sm">
+            🇪🇹 Authentic Ethiopian & Eritrean Cuisine
+          </p>
+        </div>
       </div>
     </div>
   );
 };
 
-export default Cart; 
+export default Cart;

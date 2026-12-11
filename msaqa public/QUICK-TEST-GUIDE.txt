@@ -1,0 +1,125 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║   MESAQA - ETHIOPIAN FOOD DELIVERY                           ║
+║   Quick Test Guide                                           ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ INTEGRATION COMPLETE!
+
+What's Ready:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Ethiopian theme (orange #E85D30, cream #FDF8F3)
+✓ Circular food images (matching your flyer)
+✓ 8 test Ethiopian dishes with Amharic names
+✓ Shopping cart system
+✓ Complete checkout with payment options
+✓ Bilingual (አማርኛ + English)
+
+
+STEP 1: Apply Theme & Check Files
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Run:
+    test-integration.bat
+
+This will:
+  • Check all required files exist
+  • Apply Ethiopian theme
+  • Show installation status
+
+
+STEP 2: Start Development Server
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Run:
+    npm run dev
+
+Open in browser:
+    http://localhost:5173
+
+
+STEP 3: Test the App Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. HOME PAGE
+   → See Ethiopian dishes (አገልግል, ክትፎ, ሽሮ, etc.)
+   → Circular images like your flyer
+   → Orange and cream colors
+
+2. MENU PAGE
+   → Click "Menu" in navigation
+   → Browse by category (ጾም, ስጋ, ባህላዊ, ፓስታ)
+   → Search for dishes
+   → Click "+" to add to cart
+
+3. CART PAGE
+   → Click cart icon (shows item count)
+   → View items (አገልግል, etc.)
+   → Adjust quantities with +/- buttons
+   → See total price in ብር
+   → Click "Proceed to Checkout"
+
+4. CHECKOUT PAGE
+   → Fill name and phone (Ethiopian format)
+   → Enter delivery address
+   → Select payment method:
+     • Cash on Delivery / በእጅ ክፍያ
+     • Mobile Money (CBE Birr, Telebirr)
+     • Bank Transfer / የባንክ ዝውውር
+   → Review order summary
+   → Click "Place Order"
+
+
+Test Foods You'll See:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. አገልግል (Agelgel) - 350 ብር
+2. ክትፎ (Kitfo) - 400 ብር ⭐ Popular
+3. ሽሮ (Shiro) - 100 ብር
+4. በያይነት (Beyaynet) - 120 ብር
+5. ፓስታ (Pasta) - 150 ብር
+6. ፍርፍር (Firfir) - 100 ብር
+7. ምስር (Misir) - 120 ብር
+8. ዶሮ ወጥ (Doro Wet) - 350 ብር ⭐ Popular
+
+
+Build for Production:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+When ready to deploy:
+
+    npm run build
+
+Then upload "dist" folder contents to cPanel:
+    /home/washlius/msaqa.washlinnk.com/
+
+Your live URL:
+    https://msaqa.washlinnk.com
+
+
+Troubleshooting:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Issue: Dependencies missing
+Fix:  npm install
+
+Issue: Theme not showing
+Fix:  Run test-integration.bat again
+
+Issue: Build errors
+Fix:  Check console, run npm install, try again
+
+Issue: Port 5173 in use
+Fix:  Use different port or close other dev servers
+
+
+Files to Reference:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📄 README-NEXT-STEPS.md       - Quick start guide
+📄 INTEGRATION_COMPLETE.md    - Full details
+📄 test-integration.bat       - Quick test script
+
+
+═══════════════════════════════════════════════════════════════
+
+READY TO GO! 🚀
+
+Start with:  test-integration.bat
+Then run:    npm run dev
+
+═══════════════════════════════════════════════════════════════

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, Star, Plus, SlidersHorizontal, ChefHat, Heart, Clock } from 'lucide-react';
+import { Search, Star, Plus, UtensilsCrossed, Heart, Clock, Leaf, Beef } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { categoryAPI, menuAPI, getImageUrl } from '../services/api';
+import { ethiopianFoods, categories as testCategories } from '../data/testFoods';
 
 const Menu = () => {
   const [searchParams] = useSearchParams();
@@ -38,14 +39,19 @@ const Menu = () => {
       dispatch({ type: 'SET_CATEGORIES', payload: categoriesRes.data });
       dispatch({ type: 'SET_MENU', payload: menuRes.data });
     } catch (error) {
-      dispatch({ type: 'SET_ERROR', payload: 'Failed to load menu' });
+      console.log('API not available, using test data');
+      // Use test data when API is not available
+      dispatch({ type: 'SET_CATEGORIES', payload: testCategories });
+      dispatch({ type: 'SET_MENU', payload: ethiopianFoods });
     } finally {
       dispatch({ type: 'SET_LOADING', payload: false });
     }
   };
 
   const filterMenu = () => {
-    let filtered = menu.filter(item => item.available);
+    // Use test data or API data
+    const displayMenu = menu.length > 0 ? menu : ethiopianFoods;
+    let filtered = displayMenu.filter(item => item.available);
 
     // Filter by category
     if (selectedCategory !== 'all') {
@@ -58,6 +64,7 @@ const Menu = () => {
     if (searchTerm) {
       filtered = filtered.filter(item =>
         item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (item.nameEn && item.nameEn.toLowerCase().includes(searchTerm.toLowerCase())) ||
         item.description.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
@@ -69,128 +76,159 @@ const Menu = () => {
     dispatch({ type: 'ADD_TO_CART', payload: item });
   };
 
+  // Use test data or API data for categories
+  const displayCategories = categories.length > 0 ? categories : testCategories;
+
+  const getCategoryIcon = (categoryId) => {
+    if (categoryId === 'veg') return <Leaf size={16} />;
+    if (categoryId === 'meat') return <Beef size={16} />;
+    return <UtensilsCrossed size={16} />;
+  };
+
   return (
-    <div className="p-4 space-y-6">
-      {/* Search Bar */}
+    <div className="p-4 space-y-6 pb-24">
+      {/* Header */}
+      <div>
+        <h1 className="text-3xl font-bold text-mesaqa-brown mb-1">
+          ምናሌ / Menu
+        </h1>
+        <p className="text-mesaqa-brown/60">
+          Authentic Ethiopian cuisine / ትክክለኛ የኢትዮጵያ ምግብ
+        </p>
+      </div>
+
+      {/* Search Bar - Ethiopian Style */}
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-orange-500" size={20} />
+        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-mesaqa-orange" size={20} />
         <input
           type="text"
-          placeholder="Search for delicious food..."
+          placeholder="Search for dishes... / ምግብ ፈልግ..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 pr-4 py-4 bg-slate-800/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 backdrop-blur-xl transition-all"
+          className="w-full pl-12 pr-4 py-4 bg-white border-2 border-mesaqa-orange/20 rounded-2xl text-mesaqa-brown placeholder-mesaqa-brown/40 focus:outline-none focus:ring-2 focus:ring-mesaqa-orange/50 focus:border-mesaqa-orange transition-all"
         />
       </div>
 
-      {/* Category Filter */}
+      {/* Category Filter - Ethiopian Style */}
       <div>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <SlidersHorizontal className="text-orange-500" size={20} />
-            <h3 className="text-lg font-bold text-white">Categories</h3>
+            <UtensilsCrossed className="text-mesaqa-orange" size={20} />
+            <h3 className="text-lg font-bold text-mesaqa-brown">
+              ምድቦች / Categories
+            </h3>
           </div>
-          <span className="text-sm text-slate-400">{filteredMenu.length} items</span>
+          <span className="text-sm text-mesaqa-brown/60">{filteredMenu.length} items</span>
         </div>
 
         <div className="flex space-x-3 overflow-x-auto pb-2 scrollbar-hide">
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all ${selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/50'
-                : 'bg-slate-800/50 text-slate-300 hover:bg-slate-800 border border-slate-700/50'
+            className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all border-2 ${selectedCategory === 'all'
+                ? 'bg-mesaqa-orange text-white border-mesaqa-dark-orange shadow-lg'
+                : 'bg-white text-mesaqa-brown border-mesaqa-orange/20 hover:border-mesaqa-orange'
               }`}
           >
-            All Items
+            All Items / ሁሉም
           </button>
 
-          {categories.map((category) => (
+          {displayCategories.map((category) => (
             <button
               key={category._id}
               onClick={() => setSelectedCategory(category._id)}
-              className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all ${selectedCategory === category._id
-                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/50'
-                  : 'bg-slate-800/50 text-slate-300 hover:bg-slate-800 border border-slate-700/50'
+              className={`px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all border-2 flex items-center space-x-2 ${selectedCategory === category._id
+                  ? 'bg-mesaqa-orange text-white border-mesaqa-dark-orange shadow-lg'
+                  : 'bg-white text-mesaqa-brown border-mesaqa-orange/20 hover:border-mesaqa-orange'
                 }`}
             >
-              {category.name}
+              {getCategoryIcon(category._id)}
+              <span>{category.nameAm || category.name}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Menu Items Grid */}
+      {/* Menu Items Grid - Ethiopian Style */}
       <div>
         {filteredMenu.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredMenu.map((item) => (
               <div
                 key={item._id}
-                className="backdrop-blur-xl bg-slate-800/50 border border-slate-700/50 rounded-2xl overflow-hidden hover:bg-slate-800/80 hover:border-orange-500/50 transition-all duration-200 hover:shadow-xl hover:shadow-orange-500/10 group"
+                className="card group cursor-pointer hover:shadow-ethiopian-lg transition-all"
               >
-                {/* Image */}
-                <div className="relative w-full h-48 bg-gradient-to-br from-slate-700 to-slate-800 overflow-hidden">
-                  {item.image ? (
-                    <img
-                      src={getImageUrl(item.image)}
-                      alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <ChefHat className="text-slate-600" size={48} />
-                    </div>
-                  )}
+                {/* Image - Circular Ethiopian Style */}
+                <div className="relative mb-4">
+                  <div className="food-circle w-32 h-32 mx-auto bg-mesaqa-cream group-hover:scale-105 transition-transform">
+                    {item.image ? (
+                      <img
+                        src={getImageUrl(item.image)}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-mesaqa-orange/10">
+                        <UtensilsCrossed className="text-mesaqa-orange" size={48} />
+                      </div>
+                    )}
+                  </div>
 
                   {/* Favorite Button */}
-                  <button className="absolute top-3 right-3 w-9 h-9 bg-black/50 backdrop-blur-xl rounded-full flex items-center justify-center hover:bg-black/70 transition-all group/fav">
-                    <Heart className="text-white group-hover/fav:text-red-500 group-hover/fav:fill-red-500 transition-all" size={18} />
+                  <button className="absolute top-0 right-8 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-mesaqa-cream transition-all shadow-md border-2 border-mesaqa-orange/20 group/fav">
+                    <Heart className="text-mesaqa-orange group-hover/fav:fill-mesaqa-orange transition-all" size={18} />
                   </button>
 
                   {/* Category Badge */}
                   {item.category && (
-                    <div className="absolute bottom-3 left-3">
-                      <span className="inline-flex items-center space-x-1 bg-black/50 backdrop-blur-xl text-white text-xs px-3 py-1.5 rounded-full font-medium">
-                        <ChefHat size={12} />
-                        <span>{item.category.name}</span>
+                    <div className="absolute top-0 left-8">
+                      <span className="inline-flex items-center space-x-1 bg-mesaqa-orange text-white text-xs px-3 py-1.5 rounded-full font-medium shadow-md">
+                        {getCategoryIcon(item.category._id)}
+                        <span>{item.category.nameAm || item.category.name}</span>
                       </span>
                     </div>
                   )}
                 </div>
 
                 {/* Content */}
-                <div className="p-4 space-y-3">
-                  <div className="flex items-start justify-between">
-                    <h4 className="font-bold text-white text-lg group-hover:text-orange-400 transition-colors">
+                <div className="space-y-3 text-center">
+                  <div>
+                    <h4 className="font-bold text-mesaqa-brown text-xl mb-1 group-hover:text-mesaqa-orange transition-colors">
                       {item.name}
                     </h4>
-                    <div className="flex items-center space-x-1 bg-slate-700/50 px-2 py-1 rounded-lg">
-                      <Star size={14} className="text-yellow-400 fill-yellow-400" />
-                      <span className="text-sm font-semibold text-white">4.5</span>
+                    {item.nameEn && (
+                      <p className="text-sm text-mesaqa-brown/60">{item.nameEn}</p>
+                    )}
+                  </div>
+
+                  <p className="text-mesaqa-brown/70 text-sm line-clamp-2 px-2">
+                    {item.descriptionAm || item.description}
+                  </p>
+
+                  <div className="flex items-center justify-center space-x-2">
+                    <Clock size={14} className="text-mesaqa-orange" />
+                    <span className="text-xs text-mesaqa-brown/60">20-30 mins</span>
+                    <div className="flex items-center space-x-1 bg-mesaqa-cream px-2 py-1 rounded-lg border border-mesaqa-orange/20">
+                      <Star size={14} className="text-mesaqa-orange fill-mesaqa-orange" />
+                      <span className="text-sm font-semibold text-mesaqa-brown">
+                        {item.rating || 4.5}
+                      </span>
                     </div>
                   </div>
 
-                  <p className="text-slate-400 text-sm line-clamp-2">{item.description}</p>
-
-                  <div className="flex items-center space-x-2 text-xs text-slate-400">
-                    <Clock size={14} />
-                    <span>20-30 mins</span>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2">
+                  <div className="flex items-center justify-between pt-2 border-t-2 border-mesaqa-orange/10">
                     <div>
-                      <span className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
+                      <span className="text-2xl font-bold text-mesaqa-orange">
                         {item.price.toFixed(2)}
                       </span>
-                      <span className="text-slate-400 text-sm ml-1">ETB</span>
+                      <span className="text-mesaqa-brown/60 text-sm ml-1">ብር</span>
                     </div>
 
                     <button
                       onClick={() => handleAddToCart(item)}
-                      className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105 shadow-lg hover:shadow-orange-500/50 flex items-center space-x-2"
+                      className="bg-mesaqa-orange hover:bg-mesaqa-dark-orange text-white px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105 shadow-md border-2 border-mesaqa-dark-orange flex items-center space-x-2"
                     >
                       <Plus size={18} strokeWidth={2.5} />
-                      <span>Add</span>
+                      <span>Add / ጨምር</span>
                     </button>
                   </div>
                 </div>
@@ -199,21 +237,32 @@ const Menu = () => {
           </div>
         ) : (
           <div className="text-center py-16">
-            <div className="w-24 h-24 bg-slate-800/50 rounded-3xl flex items-center justify-center mx-auto mb-6">
-              <ChefHat className="text-slate-600" size={48} />
+            <div className="w-24 h-24 bg-mesaqa-cream rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-mesaqa-orange/20">
+              <UtensilsCrossed className="text-mesaqa-orange" size={48} />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">No items found</h3>
-            <p className="text-slate-400 max-w-sm mx-auto">
+            <h3 className="text-2xl font-bold text-mesaqa-brown mb-2">
+              No items found / ምንም አልተገኘም
+            </h3>
+            <p className="text-mesaqa-brown/60 max-w-sm mx-auto">
               {searchTerm
-                ? `We couldn't find any dishes matching "${searchTerm}". Try another search!`
+                ? `We couldn't find any dishes matching "${searchTerm}".`
                 : 'No items available in this category at the moment.'
               }
             </p>
           </div>
         )}
       </div>
+
+      {/* Ethiopian Pattern Decoration */}
+      <div className="py-6">
+        <div className="border-t-2 border-mesaqa-orange/20 pt-6 text-center">
+          <p className="text-mesaqa-brown/60 text-sm">
+            🇪🇹 Authentic Ethiopian & Eritrean Cuisine
+          </p>
+        </div>
+      </div>
     </div>
   );
 };
 
-export default Menu; 
+export default Menu;

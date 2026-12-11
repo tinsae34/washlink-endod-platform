@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,43 +8,50 @@
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900;
+    background-color: #1a1a1a;
+    min-height: 100vh;
+    color: #FFFFFF;
   }
-  
-  /* Custom scrollbar */
+
+  /* Custom scrollbar - Ethiopian theme */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
-  
+
   ::-webkit-scrollbar-track {
-    @apply bg-slate-800/50;
+    background-color: #0f0f0f;
   }
-  
+
   ::-webkit-scrollbar-thumb {
-    @apply bg-orange-500/50 rounded-full;
+    background-color: #E85D30;
+    border-radius: 9999px;
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-orange-500;
+    background-color: #D14520;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg hover:shadow-orange-500/50 hover:scale-105;
+    @apply bg-gradient-to-r from-mesaqa-orange to-mesaqa-dark-orange hover:from-mesaqa-dark-orange hover:to-mesaqa-orange text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg shadow-mesaqa-orange/50 hover:shadow-xl hover:scale-105 border-2 border-mesaqa-dark-orange;
   }
 
   .btn-secondary {
-    @apply bg-slate-800/50 hover:bg-slate-800 text-white font-semibold py-3 px-6 rounded-xl border border-slate-700/50 hover:border-orange-500/50 transition-all duration-200;
+    @apply bg-zinc-900 hover:bg-zinc-800 text-mesaqa-orange font-semibold py-3 px-6 rounded-xl border-2 border-mesaqa-orange hover:border-mesaqa-dark-orange transition-all duration-200 shadow-lg shadow-mesaqa-orange/20;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all duration-200 text-white placeholder-slate-400 backdrop-blur-xl;
+    @apply w-full px-4 py-3 bg-zinc-900 border-2 border-mesaqa-orange/30 rounded-xl focus:ring-2 focus:ring-mesaqa-orange focus:border-mesaqa-orange outline-none transition-all duration-200 text-white placeholder-gray-500;
   }
 
   .card {
-    @apply backdrop-blur-xl bg-slate-800/50 border border-slate-700/50 rounded-2xl p-4 hover:bg-slate-800/80 hover:border-orange-500/50 hover:shadow-xl transition-all duration-200;
+    @apply bg-zinc-900 border-2 border-mesaqa-orange/30 rounded-2xl p-4 hover:border-mesaqa-orange hover:shadow-xl hover:shadow-mesaqa-orange/20 transition-all duration-200 shadow-md;
+  }
+
+  .card-circular-image {
+    @apply rounded-full border-4 border-mesaqa-orange overflow-hidden shadow-lg shadow-mesaqa-orange/30;
   }
 
   /* Hide scrollbar but keep functionality */
@@ -50,41 +59,53 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-  
-  /* Glass morphism effect */
-  .glass {
-    @apply backdrop-blur-xl bg-white/10 border border-white/20;
+
+  /* Ethiopian decorative pattern */
+  .ethiopian-border {
+    @apply border-2 border-mesaqa-orange relative;
   }
-  
-  /* Gradient text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent;
+
+  /* Circular food image style (like flyer) - Dark theme */
+  .food-circle {
+    @apply rounded-full border-4 border-mesaqa-orange shadow-lg shadow-mesaqa-orange/30 overflow-hidden bg-zinc-900;
+    aspect-ratio: 1;
+  }
+
+  /* Category card buttons */
+  .category-card {
+    @apply bg-zinc-900 border-2 border-mesaqa-orange/30 hover:border-mesaqa-orange rounded-2xl p-3 transition-all duration-200 hover:shadow-ethiopian;
   }
 }
 
 @layer utilities {
+
   /* Animation utilities */
   @keyframes fadeIn {
     from {
       opacity: 0;
       transform: translateY(10px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
-  
+
   .animate-fadeIn {
     animation: fadeIn 0.3s ease-out;
   }
-  
-  /* Custom shadows */
-  .shadow-glow-orange {
-    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+
+  /* Custom shadows - Ethiopian theme */
+  .shadow-ethiopian {
+    box-shadow: 0 4px 20px rgba(232, 93, 48, 0.15);
+  }
+
+  .shadow-ethiopian-lg {
+    box-shadow: 0 8px 30px rgba(232, 93, 48, 0.25);
   }
 }
